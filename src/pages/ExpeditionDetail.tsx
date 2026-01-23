@@ -34,6 +34,7 @@ import g1Img5 from "@/assets/GASHERBRUM I EXPEDITION 5.jpg";
 import g1Img6 from "@/assets/GASHERBRUM I EXPEDITION 6.jpg";
 import ShareBookingButtons from "@/components/ShareBookingButtons";
 import GoogleReviews from "@/components/GoogleReviews";
+import ReviewQRCode from "@/components/ReviewQRCode";
 // Hunza Tour images
 import hunzaAltit5 from "@/assets/HunzaTour/Altit-fort-hunza-valley-pakistan-5.jpg";
 import hunzaAttabad3 from "@/assets/HunzaTour/attabad-3.jpg";
@@ -468,8 +469,13 @@ const ExpeditionDetail = () => {
                 </TabsContent>
                 
                 <TabsContent value="reviews" className="mt-8">
-                  <div>
-                    <GoogleReviews title="Google Reviews" />
+                  <div className="space-y-8">
+                    <div>
+                      <GoogleReviews title="What Our Customers Say" />
+                    </div>
+                    <div>
+                      <ReviewQRCode title="Leave Us a Review" />
+                    </div>
                   </div>
                 </TabsContent>
               </Tabs>

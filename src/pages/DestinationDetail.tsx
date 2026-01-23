@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Clock, MapPin, Calendar, Star, Gift, Users } from "lucide-react";
 import ShareBookingButtons from "@/components/ShareBookingButtons";
 import GoogleReviews from "@/components/GoogleReviews";
+import ReviewQRCode from "@/components/ReviewQRCode";
 import { destinationsById } from "@/lib/destinations";
 
 const DestinationDetail = () => {
@@ -237,8 +238,13 @@ const DestinationDetail = () => {
                 </TabsContent>
                 
                 <TabsContent value="reviews" className="mt-8">
-                  <div>
-                    <GoogleReviews title="Google Reviews" />
+                  <div className="space-y-8">
+                    <div>
+                      <GoogleReviews title="What Our Customers Say" />
+                    </div>
+                    <div>
+                      <ReviewQRCode title="Leave Us a Review" />
+                    </div>
                   </div>
                 </TabsContent>
               </Tabs>

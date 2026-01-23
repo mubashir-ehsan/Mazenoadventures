@@ -61,8 +61,6 @@ const Trekkings = () => {
       tourType: "Technical Trek",
       description: "A challenging but rewarding adventure that takes you on a circular route around the majestic Nanga Parbat, the ninth-highest mountain in the world. This trek offers stunning views of the mountain's various faces, including the iconic Rupal Face.",
       image: aroundNangaParbatMainImage,
-      rating: 4.9,
-      reviews: 27,
       bestTime: "June to September",
       elevation: "5400m",
       category: "Popular Trek"
@@ -78,8 +76,6 @@ const Trekkings = () => {
       tourType: "Classic Trek",
       description: "The ultimate trekking adventure to the base of the world's second highest mountain. Experience the magnificent Baltoro Glacier and Concordia.",
       image: k2Expedition1,
-      rating: 4.9,
-      reviews: 156,
       bestTime: "June to September",
       elevation: "5150m",
       category: "Trekking"
@@ -95,8 +91,6 @@ const Trekkings = () => {
       tourType: "Technical Trek",
       description: "A challenging high-altitude traverse via Gondogoro La with breathtaking views of K2, Broad Peak, and the Gasherbrums.",
       image: gondogoroImage,
-      rating: 4.8,
-      reviews: 98,
       bestTime: "June to September",
       elevation: "5585m",
       category: "Trekking"
@@ -112,8 +106,6 @@ const Trekkings = () => {
       tourType: "Wilderness Trek",
       description: "One of the world's most remote and challenging treks through pristine glacial valleys and the famous Snow Lake plateau.",
       image: biafoImg1,
-      rating: 4.9,
-      reviews: 67,
       bestTime: "June to September",
       elevation: "5100m",
       category: "Trekking"
@@ -129,8 +121,6 @@ const Trekkings = () => {
       tourType: "Trekking",
       description: "Ancient Wakhan Corridor trek through Hindukush and Hindu Raj, high pastures, serene lakes, and Chilinji Pass (5290m) into Upper Hunza.",
       image: wakhan1,
-      rating: 4.6,
-      reviews: 34,
       price: "$2300",
       bestTime: "June to September",
       elevation: "5290m",
@@ -147,8 +137,6 @@ const Trekkings = () => {
       tourType: "Trekking",
       description: "Rakaposhi peak 7788 meters high above sea level located in the Karakoram range, is one of the most beautiful and easy accessible to any other mountain peaks in Karakoram this beautiful peak can be seen from all directions and surrounding valleys. Diran peak 7200 meters above sea level in the same Rakaposhi massive and junction of two glaciers from Rakaposhi and Diran peaks provides a magnificent view of both peaks and glaciers. The lush and green meadows and ablation valleys around this mountain range offers a thrilling adventure for the nature lovers.",
       image: rdbImg3,
-      rating: 4.8,
-      reviews: 5,
       bestTime: "June to September",
       price: "$2200",
       category: "Challenging Trek"
@@ -164,8 +152,6 @@ const Trekkings = () => {
       tourType: "Trekking",
       description: "Fairy Meadows Trek offers an adventure of a lifetime with jeep ride to Tatu, a short hike to meadows, and stunning views of Nanga Parbat with starry skies and alpine meadows.",
       image: fmImg5,
-      rating: 4.6,
-      reviews: 10,
       bestTime: "June to September",
       elevation: "3300m",
       category: "Scenic Trek"
@@ -181,8 +167,6 @@ const Trekkings = () => {
       tourType: "Trekking",
       description: "Rush Phari Trek in the Karakoram (Rush Phari means sparkling Lake), is one of the most recommended treks for those who want to have a first time trekking experience with a life long pleasant memory. We walk on glaciers, through villages to a look at the real life of those living at foot steps of mighty glaciers along the irrigated terraced fields with the impressive view of the mighty Karakoram Mountains from summit of Rush Peak (5098 Meters). It is the junction of two famous glaciers of Barpu and Bualter. It is interesting that local legends talk about the gender of these glaciers of being male and female and also about their meeting and birth of the new glaciers. Our trek starts at Hoper, a marvelous valley with green fields and fruit orchards which is also famous for its potato seeds which are exported to other parts of Pakistan especially in the Northern Areas. If you have enough skill you can climb Push Peak.",
       image: rushLakeImg1,
-      rating: 4.6,
-      reviews: 7,
       bestTime: "June to September",
       elevation: "4694m",
       category: "Trekking",

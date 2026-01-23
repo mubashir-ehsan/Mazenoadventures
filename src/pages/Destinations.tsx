@@ -209,10 +209,6 @@ const Destinations = () => {
                 <CardContent className="p-6">
                   <div className="flex items-start justify-between mb-3">
                     <h3 className="text-lg font-bold text-foreground">{destination.name}</h3>
-                    <div className="flex items-center space-x-1">
-                      <Star className="h-4 w-4 text-secondary fill-secondary" />
-                      <span className="text-sm text-muted-foreground">{destination.rating}</span>
-                    </div>
                   </div>
                   
                   <div className="flex items-center space-x-2 mb-3">
@@ -354,7 +350,7 @@ const Destinations = () => {
                     <div className="flex justify-between"><span>Location:</span><span className="font-medium">{detail.item.location}</span></div>
                     <div className="flex justify-between"><span>Elevation:</span><span className="font-medium">{detail.item.elevation}</span></div>
                     <div className="flex justify-between"><span>Category:</span><span className="font-medium">{detail.item.category}</span></div>
-                    <div className="flex justify-between"><span>Rating:</span><span className="font-medium">{detail.item.rating}</span></div>
+
                     <div className="flex justify-between"><span>Expeditions:</span><span className="font-medium">{detail.item.expeditions}</span></div>
                   </div>
                 )}

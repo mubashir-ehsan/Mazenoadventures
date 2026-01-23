@@ -196,11 +196,6 @@ const AboutUs = () => {
                     <Progress value={stat.value} className="mb-2 h-3" />
                     <span className="text-3xl font-bold text-primary">{stat.value}%</span>
                   </div>
-                  <div className="flex justify-center">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className={`h-4 w-4 ${i < 5 ? 'text-secondary fill-secondary' : 'text-gray-300'}`} />
-                    ))}
-                  </div>
                 </CardContent>
               </Card>
             ))}

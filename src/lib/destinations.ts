@@ -8,8 +8,6 @@ export type Destination = {
   description: string;
   image: string;
   photos?: string[];
-  rating?: number;
-  reviews?: number;
   bestTime?: string;
   attractions?: string[];
   heritage?: string;
@@ -82,8 +80,6 @@ export const destinations: Destination[] = [
     description:
       "The savage mountain, offering the ultimate mountaineering challenge. Stunning views from Skardu region and scenic flights when weather allows.",
     image: k2Img,
-    rating: 4.9,
-    reviews: 120,
     duration: "3 Days",
     price: "$450",
     pickupLocation: "Skardu Airport",
@@ -103,8 +99,6 @@ export const destinations: Destination[] = [
     description:
       "The 12th highest mountain in the world with a classic pyramid shape—best admired from Concordia flights or photo viewpoints in Baltistan.",
     image: broadPeakImg,
-    rating: 4.8,
-    reviews: 96,
     duration: "3 Days",
     price: "$420",
     pickupLocation: "Skardu Airport",
@@ -124,8 +118,6 @@ export const destinations: Destination[] = [
     description:
       "The ninth highest mountain known for dramatic relief—visible from Fairy Meadows and viewpoints near Chilas and Raikot bridge.",
     image: nangaParbatImg,
-    rating: 4.7,
-    reviews: 141,
     duration: "3 Days",
     price: "$400",
     pickupLocation: "Islamabad Airport",
@@ -145,8 +137,6 @@ export const destinations: Destination[] = [
     description:
       "Mother of Mist—spectacular pyramid-shaped peak easily admired from Hunza along the Karakoram Highway.",
     image: snowLakeImage,
-    rating: 4.6,
-    reviews: 88,
     duration: "2 Days",
     price: "$350",
     pickupLocation: "Gilgit Airport",
