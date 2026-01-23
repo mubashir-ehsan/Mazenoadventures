@@ -33,6 +33,7 @@ import g1Img4 from "@/assets/GASHERBRUM I EXPEDITION 4.jpg";
 import g1Img5 from "@/assets/GASHERBRUM I EXPEDITION 5.jpg";
 import g1Img6 from "@/assets/GASHERBRUM I EXPEDITION 6.jpg";
 import ShareBookingButtons from "@/components/ShareBookingButtons";
+import GoogleReviews from "@/components/GoogleReviews";
 // Hunza Tour images
 import hunzaAltit5 from "@/assets/HunzaTour/Altit-fort-hunza-valley-pakistan-5.jpg";
 import hunzaAttabad3 from "@/assets/HunzaTour/attabad-3.jpg";
@@ -467,41 +468,8 @@ const ExpeditionDetail = () => {
                 </TabsContent>
                 
                 <TabsContent value="reviews" className="mt-8">
-                  <div className="flex items-center space-x-4 mb-6">
-                    <div className="flex items-center space-x-1">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="h-5 w-5 text-secondary fill-secondary" />
-                      ))}
-                    </div>
-                    <span className="text-2xl font-bold">{expedition.rating}</span>
-                    <span className="text-muted-foreground">({expedition.reviews} reviews)</span>
-                  </div>
-                  
-                  <div className="space-y-6">
-                    {[...Array(3)].map((_, index) => (
-                      <Card key={index}>
-                        <CardContent className="p-6">
-                          <div className="flex items-start space-x-4">
-                            <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-                              <span className="font-bold text-primary">JD</span>
-                            </div>
-                            <div className="flex-1">
-                              <div className="flex items-center space-x-2 mb-2">
-                                <span className="font-semibold">John Doe</span>
-                                <div className="flex">
-                                  {[...Array(5)].map((_, i) => (
-                                    <Star key={i} className="h-4 w-4 text-secondary fill-secondary" />
-                                  ))}
-                                </div>
-                              </div>
-                              <p className="text-muted-foreground">
-                                {`"Incredible expedition with professional guides. The ${expedition.title} was challenging but rewarding. Highly recommend Mazano Adventures for serious mountaineers."`}
-                              </p>
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    ))}
+                  <div>
+                    <GoogleReviews title="Google Reviews" />
                   </div>
                 </TabsContent>
               </Tabs>

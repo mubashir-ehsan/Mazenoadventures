@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Clock, MapPin, Calendar, Star, Gift, Users } from "lucide-react";
 import ShareBookingButtons from "@/components/ShareBookingButtons";
+import GoogleReviews from "@/components/GoogleReviews";
 import { destinationsById } from "@/lib/destinations";
 
 const DestinationDetail = () => {
@@ -236,40 +237,8 @@ const DestinationDetail = () => {
                 </TabsContent>
                 
                 <TabsContent value="reviews" className="mt-8">
-                  <div className="flex items-center space-x-4 mb-6">
-                    <div className="flex items-center space-x-1">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="h-5 w-5 text-secondary fill-secondary" />
-                      ))}
-                    </div>
-                    <span className="text-2xl font-bold">{destination.rating || 4.7}</span>
-                    <span className="text-muted-foreground">({destination.reviews || 120} reviews)</span>
-                  </div>
-                  <div className="space-y-6">
-                    {[...Array(3)].map((_, index) => (
-                      <Card key={index}>
-                        <CardContent className="p-6">
-                          <div className="flex items-start space-x-4">
-                            <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-                              <span className="font-bold text-primary">JD</span>
-                            </div>
-                            <div className="flex-1">
-                              <div className="flex items-center space-x-2 mb-2">
-                                <span className="font-semibold">John Doe</span>
-                                <div className="flex">
-                                  {[...Array(5)].map((_, i) => (
-                                    <Star key={i} className="h-4 w-4 text-secondary fill-secondary" />
-                                  ))}
-                                </div>
-                              </div>
-                              <p className="text-muted-foreground">
-                                {`"Wonderful tour with professional guides. ${destination.title} was memorable. Highly recommend Mazano Adventures."`}
-                              </p>
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    ))}
+                  <div>
+                    <GoogleReviews title="Google Reviews" />
                   </div>
                 </TabsContent>
               </Tabs>

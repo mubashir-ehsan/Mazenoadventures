@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Clock, Users, MapPin, Calendar, Star, Mail, Tag, ChevronDown } from "lucide-react";
 import ShareBookingButtons from "@/components/ShareBookingButtons";
+import GoogleReviews from "@/components/GoogleReviews";
 import fmImg1 from "@/assets/Fairy Meadows Trek/1647270477-fairy_meadows_and_the_view_of_nanga_parbat.webp";
 import fmImg2 from "@/assets/Fairy Meadows Trek/Nanga-Parbat-base-camp-trek-in-Pakistan-scaled.jpg";
 import fmImg3 from "@/assets/Fairy Meadows Trek/fairy-meadows-tour-package-3.jpg";
@@ -644,40 +645,8 @@ const TrekDetail = () => {
                 </TabsContent>
 
                 <TabsContent value="reviews" className="mt-8">
-                  <div className="flex items-center space-x-4 mb-6">
-                    <div className="flex items-center space-x-1">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="h-5 w-5 text-secondary fill-secondary" />
-                      ))}
-                    </div>
-                    <span className="text-2xl font-bold">{trek.rating}</span>
-                    <span className="text-muted-foreground">({trek.reviews} reviews)</span>
-                  </div>
-                  <div className="space-y-6">
-                    {[...Array(3)].map((_, index) => (
-                      <Card key={index}>
-                        <CardContent className="p-6">
-                          <div className="flex items-start space-x-4">
-                            <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-                              <span className="font-bold text-primary">JD</span>
-                            </div>
-                            <div className="flex-1">
-                              <div className="flex items-center space-x-2 mb-2">
-                                <span className="font-semibold">John Doe</span>
-                                <div className="flex">
-                                  {[...Array(5)].map((_, i) => (
-                                    <Star key={i} className="h-4 w-4 text-secondary fill-secondary" />
-                                  ))}
-                                </div>
-                              </div>
-                              <p className="text-muted-foreground">
-                                {`"Amazing trekking experience. The ${trek.title} was challenging yet breathtaking. Highly recommend Mazano Adventures for serious trekkers."`}
-                              </p>
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    ))}
+                  <div>
+                    <GoogleReviews title="Google Reviews" />
                   </div>
                 </TabsContent>
 
