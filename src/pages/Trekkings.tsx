@@ -10,14 +10,14 @@ import { Input } from "@/components/ui/input";
 import { Search, RotateCcw, Footprints } from "lucide-react";
 import { useSEO } from "@/hooks/use-seo";
 import { itemListSchema } from "@/lib/structured-data";
-import aroundNangaParbatMainImage from "@/assets/arround nangaparbat/np-from-latobo  nangaparbat.jpeg";
-import k2Expedition1 from "@/assets/k2 expedition 1.jpg";
-import gondogoroImage from "@/assets/gondogoro-trek.jpg";
-import biafoImg1 from "@/assets/BIAFO GLACIER TREK img1.jpg";
-import wakhan1 from "@/assets/WAKHAN CORRIDOR AND CHILINJI PASS TREK/WAKHAN CORRIDOR AND CHILINJI PASS TREK 1.jpg";
-import rdbImg3 from "@/assets/Rakaposhi & Diran Base Camp/Rakaposhi-Wall-1 Rakaposhi & Diran Base Camp.jpg";
-import fmImg5 from "@/assets/Fairy Meadows Trek/fairy-meadows-trek-3.jpg";
-import rushLakeImg1 from "@/assets/Rush Phari Lake Trek/RUSH LAKE TREK.jpg";
+import aroundNangaParbatMainImage from "@/assets/arround nangaparbat/np-from-latobo  nangaparbat.webp";
+import k2Expedition1 from "@/assets/k2 expedition 1.webp";
+import gondogoroImage from "@/assets/gondogoro-trek.webp";
+import biafoImg1 from "@/assets/BIAFO GLACIER TREK img1.webp";
+import wakhan1 from "@/assets/WAKHAN CORRIDOR AND CHILINJI PASS TREK/WAKHAN CORRIDOR AND CHILINJI PASS TREK 1.webp";
+import rdbImg3 from "@/assets/Rakaposhi & Diran Base Camp/Rakaposhi-Wall-1 Rakaposhi & Diran Base Camp.webp";
+import fmImg5 from "@/assets/Fairy Meadows Trek/fairy-meadows-trek-3.webp";
+import rushLakeImg1 from "@/assets/Rush Phari Lake Trek/RUSH LAKE TREK.webp";
 
 const allTreks = [
   {

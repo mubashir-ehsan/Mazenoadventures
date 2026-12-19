@@ -12,8 +12,8 @@ import {
   Shield, Mountain, Award, Users, HeartHandshake, Globe, Leaf, Headphones,
   CheckCircle, Target, MapPin, Phone, ArrowUpRight,
 } from "lucide-react";
-import coverImage from "@/assets/mazenoadventures poster.jpeg";
-import aboutMe from "@/assets/About Me.jpg";
+import coverImage from "@/assets/mazenoadventures poster.webp";
+import aboutMe from "@/assets/About Me.webp";
 import { useSEO } from "@/hooks/use-seo";
 
 const pillars = [

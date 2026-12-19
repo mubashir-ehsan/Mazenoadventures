@@ -27,9 +27,9 @@ import {
   Award,
   CalendarDays,
 } from "lucide-react";
-import shimshalCover from "@/assets/shimshal/Shimshal-Autumn-Forest-CMP.jpg";
-import hunzaCover1 from "@/assets/hunza peaks/hunza pik.jpeg";
-import latobahCover from "@/assets/latbo/latbo 1.jpeg";
+import shimshalCover from "@/assets/shimshal/Shimshal-Autumn-Forest-CMP.webp";
+import hunzaCover1 from "@/assets/hunza peaks/hunza pik.webp";
+import latobahCover from "@/assets/latbo/latbo 1.webp";
 
 const categories = [
   {

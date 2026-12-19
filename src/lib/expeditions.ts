@@ -14,13 +14,13 @@ export type Expedition = {
   price?: string;
 };
 
-import k2Image from "@/assets/k2 expedition 1.jpg";
-import broadPeakImage from "@/assets/BROAD PEAK expedition 1.jpg";
-import nangaParbatImage from "@/assets/NANGA PARBAT  EXPEDITION 1.jpg";
-import gasherbrumImage from "@/assets/GASHERBRUM I EXPEDITION 1.jpg";
-import hunzaCover from "@/assets/HunzaTour/baltit-1.jpg";
-import deosaiCover from "@/assets/Deosai National Park Tour/Deosai-Plain-plateau-baltistan-karakoram-west-2.jpg";
-import lahoreCover from "@/assets/lahoretour/lahore-tour-5.jpg";
+import k2Image from "@/assets/k2 expedition 1.webp";
+import broadPeakImage from "@/assets/BROAD PEAK expedition 1.webp";
+import nangaParbatImage from "@/assets/NANGA PARBAT  EXPEDITION 1.webp";
+import gasherbrumImage from "@/assets/GASHERBRUM I EXPEDITION 1.webp";
+import hunzaCover from "@/assets/HunzaTour/baltit-1.webp";
+import deosaiCover from "@/assets/Deosai National Park Tour/Deosai-Plain-plateau-baltistan-karakoram-west-2.webp";
+import lahoreCover from "@/assets/lahoretour/lahore-tour-5.webp";
 
 export const expeditions: Expedition[] = [
   {

@@ -18,6 +18,8 @@ const PageHero = ({ eyebrow, title, description, image, children }: PageHeroProp
             src={image}
             alt=""
             aria-hidden="true"
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 -z-10 h-full w-full object-cover opacity-15 dark:opacity-10"
           />
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background/70 via-background/85 to-background" />

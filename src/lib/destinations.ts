@@ -22,45 +22,45 @@ export type Destination = {
 };
 
 // Assets
-import k2Img from "@/assets/k2 expedition 1.jpg";
-import broadPeakImg from "@/assets/BROAD PEAK expedition 1.jpg";
-import nangaParbatImg from "@/assets/NANGA PARBAT  EXPEDITION 1.jpg";
-import snowLakeImage from "@/assets/snow-lake-trek.jpg";
-import fairyMeadowsImage from "@/assets/fairy-meadows.jpg";
-import gondogoroImage from "@/assets/gondogoro-trek.jpg";
+import k2Img from "@/assets/k2 expedition 1.webp";
+import broadPeakImg from "@/assets/BROAD PEAK expedition 1.webp";
+import nangaParbatImg from "@/assets/NANGA PARBAT  EXPEDITION 1.webp";
+import snowLakeImage from "@/assets/snow-lake-trek.webp";
+import fairyMeadowsImage from "@/assets/fairy-meadows.webp";
+import gondogoroImage from "@/assets/gondogoro-trek.webp";
 
 // Hunza
-import hunza1 from "@/assets/HunzaTour/baltit-1.jpg";
-import hunza2 from "@/assets/HunzaTour/baltit-2.jpg";
-import hunza3 from "@/assets/HunzaTour/baltit-7.jpg";
-import hunza4 from "@/assets/HunzaTour/Altit-fort-hunza-valley-pakistan-5.jpg";
-import hunza5 from "@/assets/HunzaTour/attabad-3.jpg";
-import hunza6 from "@/assets/HunzaTour/khunjerab-1.jpg";
+import hunza1 from "@/assets/HunzaTour/baltit-1.webp";
+import hunza2 from "@/assets/HunzaTour/baltit-2.webp";
+import hunza3 from "@/assets/HunzaTour/baltit-7.webp";
+import hunza4 from "@/assets/HunzaTour/Altit-fort-hunza-valley-pakistan-5.webp";
+import hunza5 from "@/assets/HunzaTour/attabad-3.webp";
+import hunza6 from "@/assets/HunzaTour/khunjerab-1.webp";
 
 // Deosai
-import deosai2 from "@/assets/Deosai National Park Tour/Deosai-Plain-plateau-baltistan-karakoram-west-2.jpg";
-import deosai3 from "@/assets/Deosai National Park Tour/Deosai-Plain-plateau-baltistan-karakoram-west-3.jpg";
-import deosai4 from "@/assets/Deosai National Park Tour/Deosai-Plain-plateau-baltistan-karakoram-west-4.jpg";
-import deosai5 from "@/assets/Deosai National Park Tour/Deosai-Plain-plateau-baltistan-karakoram-west-5.jpg";
-import deosaiA from "@/assets/Deosai National Park Tour/deosai-1.jpg";
-import deosaiB from "@/assets/Deosai National Park Tour/deosai-3.jpg";
-import deosaiC from "@/assets/Deosai National Park Tour/Deosai-National-Park-Tour-6.jpeg";
+import deosai2 from "@/assets/Deosai National Park Tour/Deosai-Plain-plateau-baltistan-karakoram-west-2.webp";
+import deosai3 from "@/assets/Deosai National Park Tour/Deosai-Plain-plateau-baltistan-karakoram-west-3.webp";
+import deosai4 from "@/assets/Deosai National Park Tour/Deosai-Plain-plateau-baltistan-karakoram-west-4.webp";
+import deosai5 from "@/assets/Deosai National Park Tour/Deosai-Plain-plateau-baltistan-karakoram-west-5.webp";
+import deosaiA from "@/assets/Deosai National Park Tour/deosai-1.webp";
+import deosaiB from "@/assets/Deosai National Park Tour/deosai-3.webp";
+import deosaiC from "@/assets/Deosai National Park Tour/Deosai-National-Park-Tour-6.webp";
 
 // Lahore
-import lahoreCover from "@/assets/lahoretour/lahore-tour-5.jpg";
-import lahoreFort from "@/assets/lahoretour/lahore-tour-Oposite-the-mosque-Lahore-Fort-Mughal-emperor-Shah-Jahans-palace.jpg";
-import lahore2 from "@/assets/lahoretour/lahore-tour-2.jpg";
-import lahore11 from "@/assets/lahoretour/Lahore-11.jpeg";
-import lahore5 from "@/assets/lahoretour/Lahore-5.jpeg";
+import lahoreCover from "@/assets/lahoretour/lahore-tour-5.webp";
+import lahoreFort from "@/assets/lahoretour/lahore-tour-Oposite-the-mosque-Lahore-Fort-Mughal-emperor-Shah-Jahans-palace.webp";
+import lahore2 from "@/assets/lahoretour/lahore-tour-2.webp";
+import lahore11 from "@/assets/lahoretour/Lahore-11.webp";
+import lahore5 from "@/assets/lahoretour/Lahore-5.webp";
 
 // Shimshal
-import shimshal1 from "@/assets/shimshal/shimshal 1.jpeg";
-import shimshal2 from "@/assets/shimshal/shimshal 2.jpeg";
-import shimshalCover from "@/assets/shimshal/Shimshal-Autumn-Forest-CMP.jpg";
+import shimshal1 from "@/assets/shimshal/shimshal 1.webp";
+import shimshal2 from "@/assets/shimshal/shimshal 2.webp";
+import shimshalCover from "@/assets/shimshal/Shimshal-Autumn-Forest-CMP.webp";
 
 // Latobah
-import latobahCover from "@/assets/latbo/latbo 1.jpeg";
-import latobahKid from "@/assets/latbo/latbi kid.jpeg";
+import latobahCover from "@/assets/latbo/latbo 1.webp";
+import latobahKid from "@/assets/latbo/latbi kid.webp";
 
 // Astore
 import astore1 from "@/assets/astore destination/rama astore destination.webp";

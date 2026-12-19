@@ -9,9 +9,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Plane, Camera, Users, Heart, Snowflake } from "lucide-react";
 import { useSEO } from "@/hooks/use-seo";
 import { itemListSchema } from "@/lib/structured-data";
-import mountainImage from "@/assets/mountain.jpeg";
-import lahoreCover from "@/assets/lahoretour/lahore-tour-5.jpg";
-import hunzaCover from "@/assets/HunzaTour/baltit-1.jpg";
+import mountainImage from "@/assets/mountain.webp";
+import lahoreCover from "@/assets/lahoretour/lahore-tour-5.webp";
+import hunzaCover from "@/assets/HunzaTour/baltit-1.webp";
 
 const featuredTours = [
   {

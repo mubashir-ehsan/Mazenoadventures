@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import heroMountain from "@/assets/hero-mountain.jpg";
+import heroMountain from "@/assets/hero-mountain.webp";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, Compass, MapPin, ShieldCheck, Star } from "lucide-react";
 
