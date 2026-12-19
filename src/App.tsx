@@ -9,6 +9,7 @@ import DefaultSEO from "@/components/DefaultSEO";
 import GlobalImagePreview from "@/components/GlobalImagePreview";
 import ScrollToTop from "@/components/ScrollToTop";
 import Analytics from "@/components/Analytics";
+import WinterOfferPopup from "@/components/WinterOfferPopup";
 import Index from "./pages/Index";
 
 const Expeditions = lazy(() => import("./pages/Expeditions"));
@@ -66,6 +67,7 @@ const App = () => (
             </Suspense>
           </main>
           <GlobalImagePreview />
+          <WinterOfferPopup />
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>

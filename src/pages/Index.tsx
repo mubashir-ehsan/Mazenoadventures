@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import StatsBar from "@/components/StatsBar";
 import SectionHeading from "@/components/SectionHeading";
 import CTABand from "@/components/CTABand";
+import WinterOfferSection from "@/components/WinterOfferSection";
 import Reveal from "@/components/Reveal";
 import { useSEO } from "@/hooks/use-seo";
 import { Button } from "@/components/ui/button";
@@ -232,6 +233,8 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      <WinterOfferSection />
 
       {/* Featured places */}
       <section className="section bg-muted/40">
