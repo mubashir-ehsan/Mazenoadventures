@@ -41,16 +41,6 @@ npm run preview
 
 Technical SEO (per-page metadata, structured data, sitemap, social preview, analytics) is implemented. See `SEO-IMPLEMENTATION.md` for what is live and the required deployment steps (domain, Search Console, GA4, Vercel indexability).
 
-## Enquiries
-
-All booking enquiries are collected through a single Google Form so responses are managed in one place (Google Sheets):
-
-`https://docs.google.com/forms/d/e/1FAIpQLSeBr9JxcSTjo_aB9XFitxIKj5Ssi38amK-QOdNdc0bvymZ8rQ/viewform`
-
-The URL is centralised in `src/lib/enquiry.ts`. The contact page embeds the form, and booking buttons on expedition/trek/destination pages link to it directly. WhatsApp and email remain available as alternatives.
-
-> The Google Form must allow public responses: in **Form settings → Responses**, set *Collect email addresses* to a non-verified option. "Verified" forces visitors to sign in before submitting.
-
 ## License
 
 Copyright © Mazano Adventures. All rights reserved.

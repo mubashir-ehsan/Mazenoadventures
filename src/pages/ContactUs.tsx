@@ -5,18 +5,10 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Phone, Mail, MapPin, Clock, MessageCircle, ClipboardList, ArrowUpRight } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, MessageCircle, ArrowUpRight } from "lucide-react";
 import { useSEO } from "@/hooks/use-seo";
-import { ENQUIRY_FORM_URL } from "@/lib/enquiry";
 
 const contactCards = [
-  {
-    icon: ClipboardList,
-    title: "Booking Enquiries",
-    lines: ["One form for every trip request", "We reply personally, usually within hours"],
-    href: ENQUIRY_FORM_URL,
-    action: "Open the form",
-  },
   {
     icon: MessageCircle,
     title: "WhatsApp / Phone",
