@@ -1,8 +1,8 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Clock, Users, MapPin, Calendar, Star } from "lucide-react";
+import { Clock, Users, MapPin, Star, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import Reveal from "@/components/Reveal";
 
 interface ExpeditionCardProps {
   id: string;
@@ -19,96 +19,118 @@ interface ExpeditionCardProps {
   image: string;
   rating?: number;
   reviews?: number;
+  price?: string;
 }
 
-const ExpeditionCard = ({ 
-  id, 
-  title, 
-  peak, 
-  elevation, 
-  duration, 
-  groupSize, 
-  difficulty, 
-  minAge, 
-  pickupLocation, 
-  tourType, 
-  description, 
+const difficultyLabel = (level: number) =>
+  ["", "Easy", "Moderate", "Engaging", "Challenging", "Extreme"][level] ?? "Challenging";
+
+const ExpeditionCard = ({
+  id,
+  title,
+  elevation,
+  duration,
+  groupSize,
+  difficulty,
+  pickupLocation,
+  tourType,
+  description,
   image,
   rating = 4.8,
-  reviews = 127 
+  reviews = 127,
+  price,
 }: ExpeditionCardProps) => {
   return (
-    <Card className="overflow-hidden shadow-[0_10px_35px_rgb(0,0,0,0.15)] hover:shadow-[0_15px_45px_rgb(0,0,0,0.22)] transition-all duration-300 transform hover:-translate-y-3 bg-white/95 dark:bg-card backdrop-blur-sm border-0">
-      <div className="relative">
-        <img 
-          src={image} 
-          alt={title}
-          className="w-full h-48 md:h-64 object-cover"
-          loading="lazy"
-          decoding="async"
-        />
-        <div className="absolute top-4 left-4">
-          <Badge variant="secondary" className="bg-secondary/90 text-secondary-foreground shadow-[0_4px_12px_rgb(0,0,0,0.15)] backdrop-blur-sm">
+    <Reveal className="h-full">
+      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card card-lift hover:border-primary/40">
+        {/* Image */}
+        <div className="relative aspect-[4/3] overflow-hidden">
+          <img
+            src={image}
+            alt={title}
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="img-overlay absolute inset-0" />
+          <Badge className="absolute left-4 top-4 border-0 bg-primary/95 font-bold text-white shadow-lg backdrop-blur-sm">
             {elevation}
           </Badge>
+          <div className="absolute bottom-4 left-4 flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-md">
+            <Star className="h-3.5 w-3.5 fill-orange-300 text-orange-300" />
+            {rating} <span className="font-normal text-white/70">({reviews})</span>
+          </div>
         </div>
-        <div className="absolute top-4 right-4">
-          <Badge variant="outline" className="bg-white/90 dark:bg-gray-900/90 text-gray-900 dark:text-white border-white/50 dark:border-gray-700/50 backdrop-blur-md shadow-[0_4px_12px_rgb(0,0,0,0.15)]">
+
+        {/* Body */}
+        <div className="flex flex-1 flex-col p-6">
+          <span className="mb-3 inline-flex w-fit rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
             {tourType}
-          </Badge>
-        </div>
-      </div>
-      
-      <CardContent className="p-6">
-        <div className="mb-4">
-          <h3 className="text-xl font-bold text-foreground mb-2">{title}</h3>
-          <p className="text-muted-foreground text-sm leading-relaxed">{description}</p>
-        </div>
+          </span>
+          <h3 className="font-display text-lg font-bold leading-snug text-foreground transition-colors group-hover:text-primary">
+            {title}
+          </h3>
+          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+            {description}
+          </p>
 
-        <div className="grid grid-cols-2 gap-4 mb-4 text-sm">
-          <div className="flex items-center space-x-2">
-            <Clock className="h-4 w-4 text-primary" />
-            <span>{duration}</span>
+          {/* Facts */}
+          <div className="mt-5 grid grid-cols-2 gap-3 border-t border-border pt-5 text-sm">
+            <div className="flex items-center gap-2 text-muted-foreground">
+              <Clock className="h-4 w-4 shrink-0 text-primary" />
+              <span className="font-medium text-foreground">{duration}</span>
+            </div>
+            <div className="flex items-center gap-2 text-muted-foreground">
+              <Users className="h-4 w-4 shrink-0 text-primary" />
+              <span className="font-medium text-foreground">{groupSize} people</span>
+            </div>
+            <div className="col-span-2 flex items-center gap-2 text-muted-foreground">
+              <MapPin className="h-4 w-4 shrink-0 text-primary" />
+              <span>{pickupLocation}</span>
+            </div>
           </div>
-          <div className="flex items-center space-x-2">
-            <Users className="h-4 w-4 text-primary" />
-            <span>{groupSize} People</span>
-          </div>
-          <div className="flex items-center space-x-2">
-            <MapPin className="h-4 w-4 text-primary" />
-            <span>{pickupLocation}</span>
-          </div>
-          <div className="flex items-center space-x-2">
-            <Calendar className="h-4 w-4 text-primary" />
-            <span>Min Age: {minAge}</span>
-          </div>
-        </div>
 
-        <div className="flex justify-end mb-4">
-          <div className="flex">
-            {[...Array(difficulty)].map((_, i) => (
-              <div key={i} className="w-2 h-6 bg-primary mr-1 rounded-sm"></div>
-            ))}
-            {[...Array(5 - difficulty)].map((_, i) => (
-              <div key={i} className="w-2 h-6 bg-gray-300 mr-1 rounded-sm"></div>
-            ))}
+          {/* Difficulty */}
+          <div className="mt-4 flex items-center gap-3">
+            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Difficulty
+            </span>
+            <div className="flex gap-1">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <span
+                  key={i}
+                  className={`h-1.5 w-5 rounded-full ${
+                    i < difficulty ? "bg-gradient-sunset" : "bg-muted"
+                  }`}
+                />
+              ))}
+            </div>
+            <span className="text-xs font-bold text-foreground">{difficultyLabel(difficulty)}</span>
+          </div>
+
+          {/* CTA */}
+          <div className="mt-6 flex items-center justify-between gap-3 pt-1">
+            <div>
+              {price && (
+                <>
+                  <span className="block text-[11px] uppercase tracking-wider text-muted-foreground">
+                    From
+                  </span>
+                  <span className="font-display text-xl font-extrabold text-foreground">
+                    {price}
+                  </span>
+                </>
+              )}
+            </div>
+            <Button variant="mountain" size="sm" asChild className="rounded-lg px-4 font-bold">
+              <Link to={`/expedition/${id}`}>
+                View Details <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </Button>
           </div>
         </div>
-
-        <div className="flex space-x-2">
-          <Button variant="outline" size="sm" className="flex-1" asChild>
-            <Link to={`/expedition/${id}`}>
-              Quick View
-            </Link>
-          </Button>
-          <Button variant="mountain" size="sm" className="flex-1" asChild>
-            <Link to={`/expedition/${id}`}>
-              Book Now
-            </Link>
-          </Button>
-        </div>
-      </CardContent>
-    </Card>
+      </article>
+    </Reveal>
   );
 };
 

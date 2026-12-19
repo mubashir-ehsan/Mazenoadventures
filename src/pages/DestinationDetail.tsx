@@ -9,6 +9,7 @@ import { Clock, MapPin, Calendar, Star, Gift, Users } from "lucide-react";
 import ShareBookingButtons from "@/components/ShareBookingButtons";
 import GoogleReviews from "@/components/GoogleReviews";
 import ReviewQRCode from "@/components/ReviewQRCode";
+import CTABand from "@/components/CTABand";
 import { destinationsById } from "@/lib/destinations";
 import { useSEO } from "@/hooks/use-seo";
 import { breadcrumbSchema, placeSchema } from "@/lib/structured-data";
@@ -88,23 +89,24 @@ const DestinationDetail = () => {
       <Breadcrumbs items={[{ label: "Destinations", to: "/destinations" }, { label: displayTitle }]} />
 
       {/* Hero Section */}
-      <section className="relative h-96 overflow-hidden">
-        <img 
-          src={destination.image} 
+      <section className="relative h-[440px] overflow-hidden md:h-[540px]">
+        <img
+          src={destination.image}
           alt={`${displayTitle}, Pakistan`}
-          className="w-full h-full object-cover"
+          className="h-full w-full object-cover animate-drift"
           loading="eager"
+          ref={(el) => el?.setAttribute("fetchpriority", "high")}
           decoding="async"
         />
-        <div className="absolute inset-0 bg-gradient-hero flex items-center">
+        <div className="absolute inset-0 bg-gradient-hero flex items-end pb-12">
           <div className="container mx-auto px-4 max-w-7xl">
-            <div className="text-white">
+            <div className="text-white animate-fade-up">
               {destination.elevation && (
-                <Badge variant="secondary" className="mb-4">
+                <Badge className="mb-4 border-0 bg-primary/95 text-white">
                   {destination.elevation}
                 </Badge>
               )}
-              <h1 className="text-4xl md:text-6xl font-bold mb-1">
+              <h1 className="font-display text-4xl font-extrabold leading-tight mb-2 md:text-6xl">
                 {displayTitle}
               </h1>
               <div className="flex flex-wrap gap-6 text-lg">
@@ -319,7 +321,9 @@ const DestinationDetail = () => {
                   <div className="border-t pt-4 space-y-4">
                     <div className="flex justify-between items-center">
                       <span className="text-lg">Starting from:</span>
-                      <span className="text-2xl font-bold text-primary">{destination.price || "$0"}</span>
+                      <span className="font-display text-2xl font-extrabold text-primary">
+                        {destination.price || "Contact us"}
+                      </span>
                     </div>
                     <ShareBookingButtons
                       title={destination.title}
@@ -327,7 +331,7 @@ const DestinationDetail = () => {
                       duration={destination.duration || ""}
                       groupSize={"On Request"}
                       pickupLocation={destination.pickupLocation || "On Request"}
-                      price={destination.price || "$0"}
+                      price={destination.price || "Custom"}
                       emails={["akhtar_nangaparbat@yahoo.com", "akhtarnagabarbat@gmail.com"]}
                     />
                   </div>
@@ -343,6 +347,13 @@ const DestinationDetail = () => {
         </div>
       </section>
 
+      <CTABand
+        eyebrow="See it for yourself"
+        title={`Go Beyond The Guidebook`}
+        description="Let a local expert turn this destination into your next great story."
+        primaryLabel="Plan Your Visit"
+        primaryHref="/contact-us"
+      />
       <Footer />
     </div>
   );

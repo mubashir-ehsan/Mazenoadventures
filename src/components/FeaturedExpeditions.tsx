@@ -2,38 +2,32 @@ import ExpeditionCard from "./ExpeditionCard";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { expeditions } from "@/lib/expeditions";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import SectionHeading from "@/components/SectionHeading";
 
 const FeaturedExpeditions = () => {
-  const navigate = useNavigate();
-  // Use shared dataset to keep reviews/images/descriptions in sync
   const featured = expeditions.slice(0, 4);
 
   return (
-    <section className="py-20 bg-background">
-      <div className="container mx-auto px-4 max-w-7xl">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-            8000+ METER PEAKS
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Challenge yourself with the world's highest peaks. Our expert-guided expeditions to 8000+ meter summits offer the ultimate mountaineering adventure.
-          </p>
-        </div>
+    <section className="section bg-background">
+      <div className="container mx-auto max-w-7xl px-4">
+        <SectionHeading
+          eyebrow="The 8000ers"
+          title="Stand On Top Of The World"
+          description="Professionally guided expeditions to Pakistan's eight-thousanders — K2, Broad Peak, Nanga Parbat and the Gasherbrums."
+        />
 
-        {/* Expeditions Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 mb-12">
+        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {featured.map((expedition) => (
             <ExpeditionCard key={expedition.id} {...expedition} />
           ))}
         </div>
 
-        {/* View More Button */}
-        <div className="text-center">
-          <Button variant="mountain" size="lg" onClick={() => navigate("/expeditions")}>
-            View All Expeditions
-            <ArrowRight className="h-5 w-5 ml-2" />
+        <div className="mt-12 text-center">
+          <Button variant="mountain" size="lg" asChild className="rounded-xl px-7 font-bold">
+            <Link to="/expeditions">
+              View All Expeditions <ArrowRight className="ml-2 h-5 w-5" />
+            </Link>
           </Button>
         </div>
       </div>

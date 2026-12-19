@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import tailwindcssAnimate from "tailwindcss-animate";
 
 export default {
   darkMode: ["class"],
@@ -15,6 +16,10 @@ export default {
     extend: {
       screens: {
         'xs': '475px',
+      },
+      fontFamily: {
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Sora', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -73,10 +78,12 @@ export default {
         'gradient-mountain': 'var(--gradient-mountain)',
         'gradient-sky': 'var(--gradient-sky)',
         'gradient-hero': 'var(--gradient-hero)',
+        'gradient-sunset': 'var(--gradient-sunset)',
       },
       boxShadow: {
         'mountain': 'var(--shadow-mountain)',
         'card': 'var(--shadow-card)',
+        'lift': 'var(--shadow-lift)',
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -107,5 +114,5 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [tailwindcssAnimate],
 } satisfies Config;

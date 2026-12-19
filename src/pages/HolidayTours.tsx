@@ -1,75 +1,80 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import ExpeditionCard from "@/components/ExpeditionCard";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Filter, Plane, Camera, Heart, Users } from "lucide-react";
-import { useTheme } from "@/hooks/use-theme";
+import PageHero from "@/components/PageHero";
+import SectionHeading from "@/components/SectionHeading";
+import CTABand from "@/components/CTABand";
+import Reveal from "@/components/Reveal";
+import { Card, CardContent } from "@/components/ui/card";
+import { Plane, Camera, Users, Heart, Snowflake } from "lucide-react";
 import { useSEO } from "@/hooks/use-seo";
 import { itemListSchema } from "@/lib/structured-data";
-import gasherbrumIExpedition1 from "@/assets/GASHERBRUM I EXPEDITION 1.jpg";
 import mountainImage from "@/assets/mountain.jpeg";
 import lahoreCover from "@/assets/lahoretour/lahore-tour-5.jpg";
 import hunzaCover from "@/assets/HunzaTour/baltit-1.jpg";
 
+const featuredTours = [
+  {
+    id: "hunza-valley-tour",
+    title: "Hunza Valley Cultural Tour",
+    peak: "Hunza Valley",
+    elevation: "2400M",
+    duration: "6 Days",
+    groupSize: "6-15",
+    difficulty: 2,
+    minAge: "All Ages",
+    pickupLocation: "Gilgit Airport",
+    tourType: "Cultural Tour",
+    description: "Ancient forts, apricot orchards and legendary hospitality beneath Rakaposhi and Ultar.",
+    image: hunzaCover,
+    rating: 4.8,
+    reviews: 234,
+    price: "$500",
+  },
+  {
+    id: "skardu-deosai-tour",
+    title: "Skardu & Deosai Plains Tour",
+    peak: "Deosai Plains",
+    elevation: "4100M",
+    duration: "7 Days",
+    groupSize: "4-12",
+    difficulty: 2,
+    minAge: "12+",
+    pickupLocation: "Skardu Airport",
+    tourType: "Nature Tour",
+    description: "Wildflower meadows, turquoise lakes and brown bears on the world's second-highest plateau.",
+    image: mountainImage,
+    rating: 4.7,
+    reviews: 156,
+    price: "$500",
+  },
+  {
+    id: "lahore-cultural-tour",
+    title: "Lahore Heritage & Culture Tour",
+    peak: "Lahore City",
+    elevation: "217M",
+    duration: "3 Days",
+    groupSize: "8-20",
+    difficulty: 1,
+    minAge: "All Ages",
+    pickupLocation: "Lahore Airport",
+    tourType: "Heritage Tour",
+    description: "Mughal architecture, vibrant bazaars and the legendary flavours of Pakistan's cultural capital.",
+    image: lahoreCover,
+    rating: 4.6,
+    reviews: 298,
+    price: "$600",
+  },
+];
+
+const highlights = [
+  { icon: Plane, title: "Seamless Travel", text: "Flights, transfers and permits arranged end to end." },
+  { icon: Camera, title: "Authentic Culture", text: "Real encounters with the people and places you visit." },
+  { icon: Users, title: "Made For Everyone", text: "Family-friendly itineraries for every age and fitness." },
+  { icon: Heart, title: "Premium Comfort", text: "Carefully chosen stays and personalised service." },
+];
+
 const HolidayTours = () => {
-  const { theme } = useTheme();
-
-  
-
-  const featuredTours = [
-    {
-      id: "hunza-valley-tour",
-      title: "HUNZA VALLEY CULTURAL TOUR",
-      peak: "Hunza Valley",
-      elevation: "2400M",
-      duration: "6 Days",
-      groupSize: "6-15",
-      difficulty: 2,
-      minAge: "All Ages",
-      pickupLocation: "Gilgit Airport",
-      tourType: "Cultural Tour",
-      description: "Discover the enchanting Hunza Valley with its ancient forts, apricot orchards, and warm hospitality. Perfect for families and cultural enthusiasts.",
-      image: hunzaCover,
-      rating: 4.8,
-      reviews: 234
-    },
-    {
-      id: "skardu-deosai-tour",
-      title: "SKARDU & DEOSAI PLAINS TOUR",
-      peak: "Deosai Plains",
-      elevation: "4100M",
-      duration: "7 Days",
-      groupSize: "4-12",
-      difficulty: 2,
-      minAge: "12+",
-      pickupLocation: "Skardu Airport",
-      tourType: "Nature Tour",
-      description: "Experience the Land of Giants - Deosai Plains, with its wildflower meadows and wildlife including the Himalayan brown bear.",
-      image: mountainImage,
-      rating: 4.7,
-      reviews: 156
-    },
-    {
-      id: "lahore-cultural-tour",
-      title: "LAHORE HISTORICAL & CULTURAL TOUR",
-      peak: "Lahore City",
-      elevation: "217M",
-      duration: "3 Days",
-      groupSize: "8-20",
-      difficulty: 1,
-      minAge: "All Ages",
-      pickupLocation: "Lahore Airport",
-      tourType: "Heritage Tour",
-      description: "Explore the cultural heart of Pakistan with visits to Badshahi Mosque, Lahore Fort, and the vibrant streets of the Walled City.",
-      image: lahoreCover,
-      rating: 4.6,
-      reviews: 298
-    }
-  ];
-
   useSEO({
     title: "Adventure & Holiday Tours in Pakistan | Mazano Adventures",
     description:
@@ -91,169 +96,84 @@ const HolidayTours = () => {
         name: tour.title,
         path: `/expedition/${tour.id}`,
         image: tour.image,
-      }))
+      })),
     ),
   });
 
   return (
     <div className="min-h-screen">
       <Navigation />
-      
-      {/* Hero Section */}
-      <section className="bg-gradient-sky py-20">
-        <div className="container mx-auto px-4 max-w-7xl">
-          <div className="text-center mb-12">
-            <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-4">
-              Holiday Tours
-            </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Discover Pakistan's beauty through carefully crafted holiday experiences for every traveler
-            </p>
-          </div>
 
-          {/* Search Filters */}
-          <div className="bg-white rounded-2xl p-8 shadow-card max-w-4xl mx-auto">
-            <h2 className={`text-2xl font-bold mb-6 text-center transition-colors duration-300 ${
-              theme === 'dark' ? 'text-gray-900' : 'text-foreground'
-            }`}>
-              Find Your Perfect Holiday
-            </h2>
-            
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-              <div>
-                <label className={`block text-sm font-medium mb-2 transition-colors duration-300 ${
-                  theme === 'dark' ? 'text-gray-900' : 'text-foreground'
-                }`}>Tour Type</label>
-                <Select>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select type" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="cultural">Cultural Tours</SelectItem>
-                    <SelectItem value="family">Family Holidays</SelectItem>
-                    <SelectItem value="luxury">Luxury Tours</SelectItem>
-                    <SelectItem value="adventure">Adventure Tours</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div>
-                <label className={`block text-sm font-medium mb-2 transition-colors duration-300 ${
-                  theme === 'dark' ? 'text-gray-900' : 'text-foreground'
-                }`}>Duration</label>
-                <Select>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select duration" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="2-4">2-4 Days</SelectItem>
-                    <SelectItem value="5-7">5-7 Days</SelectItem>
-                    <SelectItem value="8-10">8-10 Days</SelectItem>
-                    <SelectItem value="10+">10+ Days</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div>
-                <label className={`block text-sm font-medium mb-2 transition-colors duration-300 ${
-                  theme === 'dark' ? 'text-gray-900' : 'text-foreground'
-                }`}>Budget</label>
-                <Select>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select budget" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="budget">Budget Friendly</SelectItem>
-                    <SelectItem value="mid">Mid Range</SelectItem>
-                    <SelectItem value="luxury">Luxury</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div>
-                <label className={`block text-sm font-medium mb-2 transition-colors duration-300 ${
-                  theme === 'dark' ? 'text-gray-900' : 'text-foreground'
-                }`}>Search</label>
-                <Input placeholder="Search tours..." />
-              </div>
-            </div>
-            
-            <Button variant="mountain" size="lg" className="w-full">
-              <Filter className="h-5 w-5 mr-2" />
-              Find Tours
-            </Button>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Culture · Wilderness · Winter"
+        title="Holiday Tours"
+        description="Discover Pakistan's beauty through carefully crafted journeys for every kind of traveller."
+      />
 
-      
-
-      {/* Featured Tours */}
-      <section className="py-20 bg-muted/30">
-        <div className="container mx-auto px-4 max-w-7xl">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-foreground mb-4">Featured Holiday Tours</h2>
-            <p className="text-muted-foreground">Hand-picked tours for unforgettable experiences</p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <section className="section bg-background">
+        <div className="container mx-auto max-w-7xl px-4">
+          <SectionHeading
+            eyebrow="Hand-picked"
+            title="Signature Holiday Tours"
+            description="The journeys our guests recommend most — each one fully supported by our local team."
+          />
+          <div className="grid gap-6 md:grid-cols-3">
             {featuredTours.map((tour) => (
               <ExpeditionCard key={tour.id} {...tour} />
             ))}
           </div>
-          
-          <div className="text-center mt-12">
-            <Button variant="mountain" size="lg">
-              View All Holiday Tours
-            </Button>
+        </div>
+      </section>
+
+      <section className="section-muted section">
+        <div className="container mx-auto max-w-7xl px-4">
+          <SectionHeading
+            eyebrow="Why travel with us"
+            title="More Than A Holiday"
+            description="Thoughtful details that turn a great trip into an unforgettable one."
+          />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {highlights.map(({ icon: Icon, title, text }, index) => (
+              <Reveal key={title} delay={index * 70}>
+                <Card className="h-full rounded-2xl border-border shadow-card card-lift hover:border-primary/40">
+                  <CardContent className="p-7">
+                    <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-mountain text-white shadow-mountain">
+                      <Icon className="h-6 w-6" />
+                    </div>
+                    <h3 className="font-display text-lg font-bold">{title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                  </CardContent>
+                </Card>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Special Features */}
-      <section className="py-20">
-        <div className="container mx-auto px-4 max-w-7xl">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <Card className="text-center">
-              <CardHeader>
-                <Plane className="h-12 w-12 text-primary mx-auto mb-4" />
-                <CardTitle>Air Travel</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">Comfortable flights to all major destinations with full support</p>
-              </CardContent>
-            </Card>
-
-            <Card className="text-center">
-              <CardHeader>
-                <Camera className="h-12 w-12 text-primary mx-auto mb-4" />
-                <CardTitle>Cultural Immersion</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">Deep dive into local cultures with authentic experiences</p>
-              </CardContent>
-            </Card>
-
-            <Card className="text-center">
-              <CardHeader>
-                <Users className="h-12 w-12 text-primary mx-auto mb-4" />
-                <CardTitle>Family Friendly</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">Special programs designed for families with children</p>
-              </CardContent>
-            </Card>
-
-            <Card className="text-center">
-              <CardHeader>
-                <Heart className="h-12 w-12 text-primary mx-auto mb-4" />
-                <CardTitle>Luxury Experience</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">Premium accommodations and personalized service</p>
-              </CardContent>
-            </Card>
-          </div>
+      {/* Winter sports highlight */}
+      <section className="section bg-background">
+        <div className="container mx-auto max-w-7xl px-4">
+          <Reveal>
+            <div className="relative isolate overflow-hidden rounded-3xl bg-gradient-mountain p-10 text-white shadow-mountain md:p-14">
+              <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
+              <Snowflake className="mb-5 h-9 w-9" />
+              <h2 className="h2 max-w-2xl font-display text-white">Winter Sports & Skiing In Pakistan</h2>
+              <p className="mt-4 max-w-2xl text-white/80">
+                When the snow falls, the mountains offer a different kind of adventure.
+                Explore guided ski trips, snowfield expeditions and winter training in
+                Skardu and Hunza with a team that knows every route.
+              </p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
+      <CTABand
+        eyebrow="Tailor-made"
+        title="Build Your Perfect Holiday"
+        description="Tell us how you like to travel and we'll put together the itinerary."
+        primaryLabel="Start Planning"
+      />
       <Footer />
     </div>
   );

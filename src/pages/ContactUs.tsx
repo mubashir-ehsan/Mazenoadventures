@@ -1,9 +1,39 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import EnquiryForm from "@/components/EnquiryForm";
+import PageHero from "@/components/PageHero";
+import Reveal from "@/components/Reveal";
 import { Card, CardContent } from "@/components/ui/card";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Phone, Mail, MapPin, Clock, MessageCircle, ArrowUpRight } from "lucide-react";
 import { useSEO } from "@/hooks/use-seo";
+
+const contactCards = [
+  {
+    icon: MessageCircle,
+    title: "WhatsApp / Phone",
+    lines: ["+92 345 9160113"],
+    href: "https://wa.link/d4d1pg",
+    action: "Chat now",
+  },
+  {
+    icon: Mail,
+    title: "Email",
+    lines: ["akhtar_nangaparbat@yahoo.com", "akhtarnagabarbat@gmail.com"],
+    href: "mailto:akhtar_nangaparbat@yahoo.com",
+    action: "Send an email",
+  },
+  {
+    icon: MapPin,
+    title: "Base Camp",
+    lines: ["Post Office Tarnishing, Astore", "Gilgit-Baltistan, Pakistan"],
+  },
+  {
+    icon: Clock,
+    title: "Availability",
+    lines: ["24/7 expedition support", "Replies within a few hours"],
+  },
+];
 
 const ContactUs = () => {
   useSEO({
@@ -38,76 +68,66 @@ const ContactUs = () => {
       },
       openingHoursSpecification: [{
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
         opens: "00:00",
         closes: "23:59",
       }],
     },
   });
+
   return (
     <div className="min-h-screen">
       <Navigation />
-      
-      <section className="bg-gradient-sky py-20">
-        <div className="container mx-auto px-4 max-w-7xl">
-          <div className="text-center mb-12">
-            <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-4">Contact Us</h1>
-            <p className="text-xl text-muted-foreground">Get in touch with our expedition experts</p>
-          </div>
-        </div>
-      </section>
 
-      <section className="py-20">
-        <div className="container mx-auto px-4 max-w-7xl">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
-            <Card className="text-center">
-              <CardContent className="p-6">
-                <Phone className="h-8 w-8 text-primary mx-auto mb-4" />
-                <h3 className="font-semibold mb-2">WhatsApp</h3>
-                <p className="text-muted-foreground">
-                  <a href="https://wa.link/d4d1pg" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-                    +92 345 9160113
-                  </a>
-                </p>
-              </CardContent>
-            </Card>
+      <PageHero
+        eyebrow="We're here to help"
+        title="Contact Us"
+        description="Talk directly to the guides who plan and lead our expeditions. No call centres — just mountain people."
+      />
 
-            <Card className="text-center">
-              <CardContent className="p-6">
-                <h3 className="font-semibold mb-2">Email</h3>
-                <div className="text-muted-foreground space-y-1">
-                  <div className="flex items-center justify-center gap-2">
-                    <Mail className="h-4 w-4 text-primary" />
-                    <a href="mailto:akhtar_nangaparbat@yahoo.com" className="underline underline-offset-4">akhtar_nangaparbat@yahoo.com</a>
-                  </div>
-                  <div className="flex items-center justify-center gap-2">
-                    <Mail className="h-4 w-4 text-primary" />
-                    <a href="mailto:akhtarnagabarbat@gmail.com" className="underline underline-offset-4">akhtarnagabarbat@gmail.com</a>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="text-center">
-              <CardContent className="p-6">
-                <MapPin className="h-8 w-8 text-primary mx-auto mb-4" />
-                <h3 className="font-semibold mb-2">Address</h3>
-                <p className="text-muted-foreground">Post Office Tarnishing, District Astore, Tehsil Shouter, Gilgit-Baltistan</p>
-              </CardContent>
-            </Card>
-
-            <Card className="text-center">
-              <CardContent className="p-6">
-                <Clock className="h-8 w-8 text-primary mx-auto mb-4" />
-                <h3 className="font-semibold mb-2">Hours</h3>
-                <p className="text-muted-foreground">24/7 Support</p>
-              </CardContent>
-            </Card>
+      <section className="section-sm bg-background">
+        <div className="container mx-auto max-w-7xl px-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {contactCards.map(({ icon: Icon, title, lines, href, action }, i) => (
+              <Reveal key={title} delay={i * 70}>
+                <Card className="h-full rounded-2xl border-border shadow-card card-lift hover:border-primary/40">
+                  <CardContent className="flex h-full flex-col p-6">
+                    <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-mountain text-white shadow-mountain">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="font-display text-base font-bold">{title}</h3>
+                    <div className="mt-2 flex-1 space-y-1 text-sm text-muted-foreground">
+                      {lines.map((line) => <p key={line} className="break-all">{line}</p>)}
+                    </div>
+                    {href && (
+                      <a href={href} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-primary">
+                        {action} <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    )}
+                  </CardContent>
+                </Card>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
       <EnquiryForm />
+
+      <section className="bg-mountain-rock py-14 text-white">
+        <div className="container mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 md:flex-row">
+          <div>
+            <h3 className="font-display text-2xl font-bold">Prefer to talk it through?</h3>
+            <p className="mt-1 text-sm text-white/65">A quick WhatsApp message is the fastest way to reach us.</p>
+          </div>
+          <Button variant="secondary" asChild className="rounded-xl px-6 font-bold">
+            <a href="https://wa.link/d4d1pg" target="_blank" rel="noopener noreferrer">
+              <Phone className="mr-2 h-4 w-4" /> Chat on WhatsApp
+            </a>
+          </Button>
+        </div>
+      </section>
+
       <Footer />
     </div>
   );

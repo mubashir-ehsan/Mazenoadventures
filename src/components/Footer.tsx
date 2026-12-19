@@ -1,192 +1,169 @@
+import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Phone, Mail, MapPin, Facebook, Instagram, Twitter, Youtube } from "lucide-react";
+import { Phone, Mail, MapPin, Instagram, MessageCircle, Star, ArrowUpRight } from "lucide-react";
 import Logo from "@/assets/MazenoadventureLogo.png";
 
+const linkGroups = [
+  {
+    title: "Expeditions",
+    to: "/expeditions",
+    links: [
+      { label: "K2 (8611m)", to: "/expedition/k2-expedition" },
+      { label: "Broad Peak (8047m)", to: "/expedition/broad-peak-expedition" },
+      { label: "Nanga Parbat (8126m)", to: "/expedition/nanga-parbat-expedition" },
+      { label: "Gasherbrum I (8080m)", to: "/expedition/gasherbrum-i-expedition" },
+      { label: "Gasherbrum II (8035m)", to: "/expedition/gasherbrum-ii-expedition" },
+    ],
+  },
+  {
+    title: "Treks & Tours",
+    to: "/trekkings",
+    links: [
+      { label: "K2 Base Camp Trek", to: "/trek/k2-base-camp-trek" },
+      { label: "Gondogoro La Trek", to: "/trek/gondogoro-la-trek" },
+      { label: "Snow Lake Trek", to: "/trek/snow-lake-bifo-hispar-trek" },
+      { label: "Fairy Meadows Trek", to: "/trek/rakaposhi-base-camp-trek" },
+      { label: "Holiday Tours", to: "/holiday-tours" },
+    ],
+  },
+  {
+    title: "Explore",
+    to: "/destinations",
+    links: [
+      { label: "Destinations", to: "/destinations" },
+      { label: "Hunza Valley", to: "/destination/hunza-valley" },
+      { label: "Skardu", to: "/destination/skardu" },
+      { label: "Travel Resources", to: "/resources" },
+      { label: "About Us", to: "/about-us" },
+    ],
+  },
+];
+
 const Footer = () => {
+  const [email, setEmail] = useState("");
 
-  const expeditionLinks = [
-    { label: "K2 PEAK (8611M) EXPEDITION", id: "k2-expedition" },
-    { label: "BROAD PEAK (8047M) EXPEDITION", id: "broad-peak-expedition" },
-    { label: "NANGA PARBAT (8126M) EXPEDITION", id: "nanga-parbat-expedition" },
-    { label: "GASHERBRUM I (8080M) EXPEDITION", id: "gasherbrum-i-expedition" },
-    { label: "GASHERBRUM II (8035M) EXPEDITION", id: "gasherbrum-ii-expedition" },
-  ];
-
-  const trekkingLinks = [
-    { label: "AROUND NANGA PARBAT TREK", id: "around-nanga-parbat-trek" },
-    { label: "K2 BASE CAMP TREK", id: "k2-base-camp-trek" },
-    { label: "K2 Gondogoro La Trek", id: "gondogoro-la-trek" },
-    { label: "Biafo Hispar Snow Lake", id: "snow-lake-bifo-hispar-trek" },
-    { label: "WAKHAN CORRIDOR AND CHILINJI PASS TREK", id: "wakhan-corridor-trek" },
-    { label: "Rakaposhi & Diran Base Camp", id: "biafo-glacier-trek" },
-    { label: "Fairy Meadows Nanga Parbat base camp Trek", id: "rakaposhi-base-camp-trek" },
-    { label: "Rush Phari Lake Trek", id: "rush-lake-trek" },
-  ];
-
-  const destinationLinks = [
-    { label: "SKARDU", id: "skardu" },
-    { label: "HUNZA VALLEY", id: "hunza-valley" },
-    { label: "FAIRY MEADOWS", id: "fairy-meadows" },
-    { label: "DEOSAI NATIONAL PARK", id: "deosai-plains" },
-    { label: "K2 (8611M) – SECOND HIGHEST PEAK IN THE WORLD", id: "k2-peak" },
-    { label: "NANGA PARBAT (8126M) – KILLER MOUNTAIN", id: "nanga-parbat" },
-    { label: "ASTORE VALLEY", id: "astore-valley" },
-  ];
+  const onSubscribe = (e: FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+    window.location.href = `mailto:akhtarnagabarbat@gmail.com?subject=${encodeURIComponent(
+      "Newsletter subscription",
+    )}&body=${encodeURIComponent(`Please add ${email} to the Mazano Adventures newsletter.`)}`;
+    setEmail("");
+  };
 
   return (
-    <footer className="bg-mountain-rock text-white">
-      <div className="container mx-auto px-4 max-w-7xl py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-          {/* Company Info */}
-          <div className="lg:col-span-2">
-            <Link to="/" className="flex items-center space-x-2 mb-6">
+    <footer className="relative overflow-hidden bg-mountain-rock text-white">
+      <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-primary/20 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 -right-20 h-96 w-96 rounded-full bg-secondary/10 blur-3xl" />
+
+      <div className="container relative mx-auto max-w-7xl px-4 py-16 md:py-20">
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          {/* Brand */}
+          <div>
+            <Link to="/" className="inline-flex items-center" aria-label="Mazano Adventures home">
               <img
                 src={Logo}
                 alt="Mazano Adventures"
                 data-no-preview="true"
                 draggable={false}
-                className="h-28 w-auto transition-all duration-300 invert brightness-0"
+                className="h-24 w-auto invert brightness-0"
               />
             </Link>
-            
-            <p className="text-white/80 mb-6 leading-relaxed">
-              We are a government licensed Trekking, Mountaineering and Expeditions company in Pakistan, dedicated to providing the best quality, value and service for all your adventure needs.
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
+              A government-licensed mountaineering team delivering safe, unforgettable
+              expeditions and adventures across Pakistan's Karakoram and Himalayas.
             </p>
 
-            <div className="space-y-3">
-              <div className="flex items-center space-x-3">
-                <Phone className="h-4 w-4 text-secondary" />
-                <span className="text-sm">
-                  <a href="https://wa.link/d4d1pg" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-                    +92 345 9160113
-                  </a>
-                </span>
-              </div>
-              <div className="flex items-start">
-                <div className="text-sm space-y-1">
-                  <div className="flex items-center gap-2">
-                    <Mail className="h-4 w-4 text-secondary" />
-                    <a href="mailto:akhtar_nangaparbat@yahoo.com" className="underline underline-offset-4">
-                      akhtar_nangaparbat@yahoo.com
-                    </a>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Mail className="h-4 w-4 text-secondary" />
-                    <a href="mailto:akhtarnagabarbat@gmail.com" className="underline underline-offset-4">
-                      akhtarnagabarbat@gmail.com
-                    </a>
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center space-x-3">
-                <MapPin className="h-4 w-4 text-secondary" />
-                <span className="text-sm">Post Office Tarnishing, District Astore, Tehsil Shouter, Gilgit-Baltistan</span>
+            <div className="mt-6 space-y-3 text-sm text-white/75">
+              <a href="tel:+923459160113" className="flex items-center gap-3 transition-colors hover:text-primary">
+                <Phone className="h-4 w-4 text-primary" /> +92 345 9160113
+              </a>
+              <a href="mailto:akhtar_nangaparbat@yahoo.com" className="flex items-center gap-3 transition-colors hover:text-primary">
+                <Mail className="h-4 w-4 text-primary" /> akhtar_nangaparbat@yahoo.com
+              </a>
+              <div className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <span>Post Office Tarnishing, Astore, Gilgit-Baltistan</span>
               </div>
             </div>
+          </div>
 
-            {/* Social Media */}
-            <div className="flex space-x-4 mt-6">
-              <Button variant="ghost" size="icon" className="text-white hover:text-secondary hover:bg-white/10">
-                <Facebook className="h-5 w-5" />
-              </Button>
-              <Button variant="ghost" size="icon" asChild className="text-white hover:text-secondary hover:bg-white/10">
-                <a href="https://www.instagram.com/mazeno_adventures/" target="_blank" rel="noopener noreferrer" aria-label="Mazano Adventures on Instagram">
-                  <Instagram className="h-5 w-5" />
-                </a>
-              </Button>
-              <Button variant="ghost" size="icon" className="text-white hover:text-secondary hover:bg-white/10">
-                <Twitter className="h-5 w-5" />
-              </Button>
-              <Button variant="ghost" size="icon" className="text-white hover:text-secondary hover:bg-white/10">
-                <Youtube className="h-5 w-5" />
-              </Button>
+          {/* Link columns */}
+          {linkGroups.map((group) => (
+            <div key={group.title}>
+              <Link
+                to={group.to}
+                className="mb-5 inline-flex items-center gap-1 font-display text-sm font-bold uppercase tracking-wider text-white transition-colors hover:text-primary"
+              >
+                {group.title} <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+              <ul className="space-y-2.5">
+                {group.links.map((link) => (
+                  <li key={link.to}>
+                    <Link
+                      to={link.to}
+                      className="text-sm text-white/65 transition-colors hover:text-primary"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-
-          {/* Expeditions */}
-          <div>
-            <h3 className="text-lg font-semibold mb-4">
-              <Link to="/expeditions" className="text-secondary hover:text-secondary/80 transition-colors">Expeditions</Link>
-            </h3>
-            <ul className="space-y-2">
-              {expeditionLinks.map((item, index) => (
-                <li key={index}>
-                  <Link 
-                    to={`/expedition/${item.id}`}
-                    className="text-white/70 hover:text-secondary transition-colors text-sm"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Trekkings */}
-          <div>
-            <h3 className="text-lg font-semibold mb-4">
-              <Link to="/trekkings" className="text-secondary hover:text-secondary/80 transition-colors">Trekkings</Link>
-            </h3>
-            <ul className="space-y-2">
-              {trekkingLinks.map((item, index) => (
-                <li key={index}>
-                  <Link 
-                    to={`/trek/${item.id}`}
-                    className="text-white/70 hover:text-secondary transition-colors text-sm"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Destinations */}
-          <div>
-            <h3 className="text-lg font-semibold mb-4">
-              <Link to="/destinations" className="text-secondary hover:text-secondary/80 transition-colors">Destinations</Link>
-            </h3>
-            <ul className="space-y-2">
-              {destinationLinks.map((item, index) => (
-                <li key={index}>
-                  <Link 
-                    to={`/destination/${item.id}`}
-                    className="text-white/70 hover:text-secondary transition-colors text-sm"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          ))}
         </div>
 
         {/* Newsletter */}
-        <div className="border-t border-white/20 mt-12 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="mb-4 md:mb-0">
-              <h4 className="text-lg font-semibold mb-2">Stay Updated</h4>
-              <p className="text-white/70 text-sm">Subscribe to our newsletter for expedition updates and special offers.</p>
-            </div>
-            <div className="flex space-x-2 w-full md:w-auto">
-              <Input 
-                placeholder="Enter your email" 
-                className="bg-white/10 border-white/30 text-white placeholder:text-white/60"
-              />
-              <Button variant="secondary">Subscribe</Button>
-            </div>
+        <div className="mt-14 flex flex-col gap-6 rounded-2xl border border-white/10 bg-white/5 p-6 md:flex-row md:items-center md:justify-between md:p-8">
+          <div>
+            <h3 className="font-display text-lg font-bold">Never miss an expedition</h3>
+            <p className="mt-1 text-sm text-white/65">
+              Get trip updates, availability and mountain stories — straight to your inbox.
+            </p>
           </div>
+          <form onSubmit={onSubscribe} className="flex w-full max-w-md gap-2">
+            <Input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Your email address"
+              aria-label="Email address for newsletter"
+              className="h-11 rounded-lg border-white/20 bg-white/10 text-white placeholder:text-white/50 focus-visible:ring-primary"
+            />
+            <Button type="submit" variant="secondary" className="h-11 rounded-lg px-6 font-bold">
+              Subscribe
+            </Button>
+          </form>
         </div>
 
-        {/* Copyright */}
-        <div className="border-t border-white/20 mt-8 pt-8 text-center">
-          <p className="text-white/60 text-sm">
-            © 2024 Mazano Adventures. All rights reserved. | 
-            <Link to="/privacy" className="hover:text-secondary ml-1">Privacy Policy</Link> | 
-            <Link to="/terms" className="hover:text-secondary ml-1">Terms of Service</Link>
+        {/* Bottom bar */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-5 border-t border-white/10 pt-7 md:flex-row">
+          <p className="text-center text-xs text-white/55 md:text-left">
+            © {new Date().getFullYear()} Mazano Adventures. All rights reserved.
           </p>
+          <div className="flex items-center gap-2">
+            {[
+              { href: "https://www.instagram.com/mazeno_adventures/", icon: Instagram, label: "Instagram" },
+              { href: "https://wa.link/d4d1pg", icon: MessageCircle, label: "WhatsApp" },
+              { href: "mailto:akhtar_nangaparbat@yahoo.com", icon: Mail, label: "Email" },
+              { href: "https://g.page/r/CSsDykUxgI-LEBM/review", icon: Star, label: "Google Reviews" },
+            ].map(({ href, icon: Icon, label }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                title={label}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-white/70 transition-all hover:border-primary hover:bg-primary/15 hover:text-white"
+              >
+                <Icon className="h-4 w-4" />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </footer>

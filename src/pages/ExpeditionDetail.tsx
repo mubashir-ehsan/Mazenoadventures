@@ -39,6 +39,7 @@ import g1Img6 from "@/assets/GASHERBRUM I EXPEDITION 6.jpg";
 import ShareBookingButtons from "@/components/ShareBookingButtons";
 import GoogleReviews from "@/components/GoogleReviews";
 import ReviewQRCode from "@/components/ReviewQRCode";
+import CTABand from "@/components/CTABand";
 // Hunza Tour images
 import hunzaAltit5 from "@/assets/HunzaTour/Altit-fort-hunza-valley-pakistan-5.jpg";
 import hunzaAttabad3 from "@/assets/HunzaTour/attabad-3.jpg";
@@ -154,8 +155,8 @@ const ExpeditionDetail = () => {
         "Use of trekking poles and Microspike Crampons if necessary",
         "Entrance fees and national park permits",
         "Emergency equipment including a company-issued first-aid kit and satellite phone",
-        "Roundtrip transportation from your hotel in Flagstaff, Arizona to the Grand Canyon and back",
-        "All meals are included from breakfast the first day through lunch on the last day",
+        "All ground transportation from Islamabad to the trek start point and back",
+        "All meals from breakfast on day one through lunch on the final day",
       ]
     : [
         "Air fares",
@@ -329,21 +330,22 @@ const ExpeditionDetail = () => {
       <Breadcrumbs items={[{ label: "Expeditions", to: "/expeditions" }, { label: titleCase(displayTitle) }]} />
       
       {/* Hero Section */}
-      <section className="relative h-96 overflow-hidden">
-        <img 
-          src={expedition.image} 
+      <section className="relative h-[440px] overflow-hidden md:h-[540px]">
+        <img
+          src={expedition.image}
           alt={`${titleCase(displayTitle)} in Pakistan`}
-          className="w-full h-full object-cover"
+          className="h-full w-full object-cover animate-drift"
           loading="eager"
+          ref={(el) => el?.setAttribute("fetchpriority", "high")}
           decoding="async"
         />
-        <div className="absolute inset-0 bg-gradient-hero flex items-center">
+        <div className="absolute inset-0 bg-gradient-hero flex items-end pb-12">
           <div className="container mx-auto px-4 max-w-7xl">
-            <div className="text-white">
-              <Badge variant="secondary" className="mb-4">
+            <div className="text-white animate-fade-up">
+              <Badge className="mb-4 border-0 bg-primary/95 text-white">
                 {expedition.elevation}
               </Badge>
-              <h1 className="text-4xl md:text-6xl font-bold mb-1">
+              <h1 className="font-display text-4xl font-extrabold leading-tight mb-2 md:text-6xl">
                 {displayTitle}
               </h1>
               {displaySubtitle && (
@@ -408,7 +410,7 @@ const ExpeditionDetail = () => {
                             <CardTitle>Meeting Point</CardTitle>
                           </CardHeader>
                           <CardContent>
-                            <p className="text-sm text-muted-foreground">Grand Canora Flagstaff</p>
+                            <p className="text-sm text-muted-foreground">Islamabad International Airport — our team will meet you on arrival</p>
                           </CardContent>
                         </Card>
                       </div>
@@ -562,7 +564,9 @@ const ExpeditionDetail = () => {
                   <div className="border-t pt-4 space-y-4">
                     <div className="flex justify-between items-center">
                       <span className="text-lg">Starting from:</span>
-                      <span className="text-2xl font-bold text-primary">{expedition.price || "$0"}</span>
+                      <span className="font-display text-2xl font-extrabold text-primary">
+                        {expedition.price || "Contact us"}
+                      </span>
                     </div>
                     <ShareBookingButtons
                       title={expedition.title}
@@ -570,7 +574,7 @@ const ExpeditionDetail = () => {
                       duration={expedition.duration}
                       groupSize={expedition.groupSize}
                       pickupLocation={expedition.pickupLocation}
-                      price={expedition.price || "$0"}
+                      price={expedition.price || "Custom"}
                       emails={["akhtar_nangaparbat@yahoo.com", "akhtarnagabarbat@gmail.com"]}
                     />
                   </div>
@@ -586,6 +590,12 @@ const ExpeditionDetail = () => {
         </div>
       </section>
 
+      <CTABand
+        eyebrow="Ready for the climb?"
+        title={`Make ${expedition.peak} Your Next Summit`}
+        description="Talk to a licensed expedition expert about dates, preparation and what's included."
+        primaryLabel="Enquire Now"
+      />
       <Footer />
     </div>
   );

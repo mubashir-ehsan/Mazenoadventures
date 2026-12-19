@@ -4,16 +4,93 @@ import FeaturedExpeditions from "@/components/FeaturedExpeditions";
 import WhyBookWithUs from "@/components/WhyBookWithUs";
 import EnquiryForm from "@/components/EnquiryForm";
 import FAQ from "@/components/FAQ";
+import Footer from "@/components/Footer";
+import StatsBar from "@/components/StatsBar";
+import SectionHeading from "@/components/SectionHeading";
+import CTABand from "@/components/CTABand";
+import Reveal from "@/components/Reveal";
+import { useSEO } from "@/hooks/use-seo";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import { faqs } from "@/lib/faqs";
 import { faqPageSchema } from "@/lib/structured-data";
-import Footer from "@/components/Footer";
-import { useSEO } from "@/hooks/use-seo";
-import { Link } from "react-router-dom";
+import {
+  Mountain,
+  Footprints,
+  Plane,
+  Map,
+  Snowflake,
+  ArrowUpRight,
+  BadgeCheck,
+  Compass,
+  Users,
+  Award,
+  CalendarDays,
+} from "lucide-react";
 import shimshalCover from "@/assets/shimshal/Shimshal-Autumn-Forest-CMP.jpg";
 import hunzaCover1 from "@/assets/hunza peaks/hunza pik.jpeg";
-import hunzaCover2 from "@/assets/hunza peaks/hunza rockrin.jpeg";
-import hunzaCover3 from "@/assets/hunza peaks/puso hunza.jpeg";
 import latobahCover from "@/assets/latbo/latbo 1.jpeg";
+
+const categories = [
+  {
+    icon: Mountain,
+    title: "Expeditions",
+    description: "8000m summits with elite local guides and full logistics.",
+    to: "/expeditions",
+    accent: "from-sky-500/20 to-blue-600/5",
+  },
+  {
+    icon: Footprints,
+    title: "Trekkings",
+    description: "Iconic routes through the Karakoram, Himalaya and Hindu Kush.",
+    to: "/trekkings",
+    accent: "from-emerald-500/20 to-teal-600/5",
+  },
+  {
+    icon: Plane,
+    title: "Holiday Tours",
+    description: "Culture, wilderness and winter escapes across Pakistan.",
+    to: "/holiday-tours",
+    accent: "from-orange-500/20 to-amber-600/5",
+  },
+  {
+    icon: Map,
+    title: "Destinations",
+    description: "Valleys, peaks and heritage sites worth the journey.",
+    to: "/destinations",
+    accent: "from-violet-500/20 to-fuchsia-600/5",
+  },
+];
+
+const featuredPlaces = [
+  {
+    image: shimshalCover,
+    tag: "Remote Valley",
+    title: "Shimshal — The Lost Valley",
+    description:
+      "Hidden deep in the Karakoram, Shimshal is raw and profoundly beautiful — jagged peaks, vast landscapes and one of Pakistan's most dramatic valley roads.",
+    meta: ["Best: May–Oct", "Hunza, GB"],
+    to: "/destination/shimshal",
+  },
+  {
+    image: hunzaCover1,
+    tag: "Iconic Landscape",
+    title: "Hunza Valley",
+    description:
+      "The Land of Legends — culture, apricot orchards and hospitality beneath Rakaposhi, Diran, Spantik and Ultar. Lakes, glaciers and living mountain heritage.",
+    meta: ["Best: Mar–Nov", "Hunza, GB"],
+    to: "/destination/hunza-valley",
+  },
+  {
+    image: latobahCover,
+    tag: "Alpine Meadow",
+    title: "Latobah & The Rupal Face",
+    description:
+      "A high meadow above the Bazhin Glacier facing Nanga Parbat's legendary Rupal Face — wide pastures, glacier streams and crowd-free panoramas.",
+    meta: ["Best: Jun–Sep", "Astore, GB"],
+    to: "/destination/latobah",
+  },
+];
 
 const Index = () => {
   useSEO({
@@ -53,164 +130,154 @@ const Index = () => {
     <div className="min-h-screen">
       <Navigation />
       <HeroSection />
+
+      {/* Trust stats */}
+      <StatsBar
+        variant="light"
+        items={[
+          { value: 15, suffix: "+", label: "Years in the mountains", icon: Award },
+          { value: 200, suffix: "+", label: "Expeditions guided", icon: Compass },
+          { value: 1200, suffix: "+", label: "Adventurers hosted", icon: Users },
+          { value: 4.9, label: "Average guest rating", icon: BadgeCheck },
+        ]}
+      />
+
       <FeaturedExpeditions />
 
-      {/* Keyword-rich content section: winter sports / skiing in Pakistan */}
-      <section className="py-16 bg-muted/30">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="grid gap-8 md:grid-cols-2 items-center">
-            <div>
-              <p className="uppercase tracking-wide text-sm text-secondary font-semibold mb-2">Winter adventures</p>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-                Winter Sports &amp; Skiing in Pakistan
-              </h2>
-              <p className="text-muted-foreground mb-4 leading-relaxed">
-                Mazano Adventures is a mountaineering service provider in Pakistan delivering guided expeditions,
-                adventure treks and winter sport experiences across the Karakoram and Himalayas. From a winter sport
-                getaway in the snowfields of Skardu and Hunza to high-altitude skiing and mountaineering training, our
-                local guides handle logistics, equipment and safety so you can focus on the mountains.
-              </p>
-              <p className="text-muted-foreground mb-6 leading-relaxed">
-                Plan an adventure with Pakistan&apos;s trusted expedition team — winter sports, skiing, trekking and
-                8000m mountaineering services under one roof.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <Link to="/destinations" className="inline-flex items-center justify-center px-5 py-2 rounded-md bg-primary text-primary-foreground hover:opacity-90 transition">
-                  Explore Winter Destinations
+      {/* Choose your adventure */}
+      <section className="section-muted section">
+        <div className="container mx-auto max-w-7xl px-4">
+          <SectionHeading
+            eyebrow="Find your route"
+            title="Choose Your Adventure"
+            description="From technical eight-thousanders to cultural journeys — there's a mountain with your name on it."
+          />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {categories.map(({ icon: Icon, title, description, to, accent }, index) => (
+              <Reveal key={title} delay={index * 70}>
+                <Link
+                  to={to}
+                  className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-7 shadow-card card-lift hover:border-primary/40`}
+                >
+                  <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${accent}`} />
+                  <div className="relative">
+                    <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110">
+                      <Icon className="h-6 w-6" />
+                    </div>
+                    <h3 className="font-display text-xl font-bold text-foreground">{title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+                    <span className="mt-6 inline-flex items-center gap-1 text-sm font-bold text-primary">
+                      Explore <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
                 </Link>
-                <Link to="/contact-us" className="inline-flex items-center justify-center px-5 py-2 rounded-md border border-input hover:bg-muted/50 transition">
-                  Plan Your Adventure
-                </Link>
-              </div>
-            </div>
-            <ul className="grid gap-3">
-              {[
-                ["Guided ski trips & winter sport tours", "/holiday-tours"],
-                ["Karakoram mountaineering expeditions", "/expeditions"],
-                ["High-altitude adventure treks", "/trekkings"],
-                ["Visa, insurance & trip planning help", "/resources"],
-              ].map(([label, to]) => (
-                <li key={to}>
-                  <Link to={to} className="block rounded-lg border border-border bg-background px-5 py-4 hover:border-primary transition">
-                    <span className="font-semibold text-foreground">{label}</span>
-                    <span className="block text-sm text-muted-foreground">Learn more &rarr;</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Featured Post: Shimshal + Hunza (combined) */}
-      <section className="py-16">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="mb-8 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground">Featured Post</h2>
-            <p className="text-muted-foreground">From our popular places and guides</p>
+      {/* Winter sports / skiing — keyword-rich, modern copy */}
+      <section className="section bg-background">
+        <div className="container mx-auto max-w-7xl px-4">
+          <div className="grid items-center gap-12 lg:grid-cols-2">
+            <Reveal>
+              <span className="eyebrow mb-4">
+                <Snowflake className="h-4 w-4" /> Winter Adventures
+              </span>
+              <h2 className="h2 font-display text-foreground">
+                Ski The Snowfields <span className="text-gradient">Above The Clouds</span>
+              </h2>
+              <p className="lead mt-5 text-base">
+                Beyond the climbing season, Pakistan transforms into a winter playground.
+                From ski touring in the Karakoram to high-altitude training and snowfield
+                expeditions, our local team handles the logistics, equipment and safety —
+                so you can chase the best lines.
+              </p>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                Plan a winter sport getaway in Skardu or Hunza, combine skiing with mountaineering
+                training, or let us design a custom expedition around the season you want.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button variant="mountain" size="lg" asChild className="rounded-xl px-6 font-bold">
+                  <Link to="/holiday-tours">Explore Winter Tours <ArrowUpRight className="ml-2 h-4 w-4" /></Link>
+                </Button>
+                <Button variant="outline" size="lg" asChild className="rounded-xl px-6 font-bold">
+                  <Link to="/contact-us">Plan a Custom Trip</Link>
+                </Button>
+              </div>
+            </Reveal>
+
+            <Reveal delay={120}>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {[
+                  { icon: Snowflake, title: "Guided Ski Trips", to: "/holiday-tours" },
+                  { icon: Mountain, title: "Karakoram Expeditions", to: "/expeditions" },
+                  { icon: Footprints, title: "High-Altitude Treks", to: "/trekkings" },
+                  { icon: CalendarDays, title: "Visa & Trip Planning", to: "/resources" },
+                ].map(({ icon: Icon, title, to }) => (
+                  <Link
+                    key={title}
+                    to={to}
+                    className="group flex items-center gap-4 rounded-xl border border-border bg-card p-5 shadow-card card-lift hover:border-primary/40"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="text-sm font-bold text-foreground">{title}</span>
+                  </Link>
+                ))}
+              </div>
+            </Reveal>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 items-stretch">
-            {/* Card 1: Shimshal */}
-            <article className="grid grid-rows-[auto,1fr] gap-4">
-              <div className="relative h-56 md:h-64 rounded-xl overflow-hidden shadow-sm">
-                <img
-                  src={shimshalCover}
-                  alt="Shimshal The Lost Valley of Hunza"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-              </div>
-              <div className="flex flex-col justify-center">
-                <div className="uppercase tracking-wide text-sm text-secondary font-semibold mb-2">Popular Place</div>
-                <h3 className="text-2xl font-bold text-foreground mb-3">Shimshal The Lost Valley of Hunza</h3>
-                <p className="text-muted-foreground mb-6">
-                  Hidden deep in the Karakoram, Shimshal is remote, rugged, and profoundly beautiful. Venture far off the
-                  beaten path—jagged peaks, vast landscapes, and one of Pakistan’s most dramatic valley roads.
-                </p>
-                <div className="flex flex-wrap gap-3 mb-4">
-                  <span className="inline-flex items-center text-xs px-3 py-1 rounded-full bg-muted text-foreground">Best: May–Oct</span>
-                  <span className="inline-flex items-center text-xs px-3 py-1 rounded-full bg-muted text-foreground">Region: Hunza, GB</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Link to="/destination/shimshal" className="inline-flex items-center justify-center px-5 py-2 rounded-md bg-primary text-primary-foreground hover:opacity-90 transition">
-                    Read Guide
-                  </Link>
-                  <Link to="/contact-us" className="inline-flex items-center justify-center px-5 py-2 rounded-md border border-input hover:bg-muted/50 transition">
-                    Book with Mazano
-                  </Link>
-                </div>
-              </div>
-            </article>
+        </div>
+      </section>
 
-            {/* Card 2: Hunza Valley Tour */}
-            <article className="grid grid-rows-[auto,1fr] gap-4">
-              <div className="relative h-56 md:h-64 rounded-xl overflow-hidden shadow-sm">
-                <img
-                  src={hunzaCover1}
-                  alt="Hunza Valley Tour"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-              </div>
-              <div className="flex flex-col justify-center">
-                <div className="uppercase tracking-wide text-sm text-secondary font-semibold mb-2">Popular Place</div>
-                <h3 className="text-2xl font-bold text-foreground mb-3">Hunza Valley Tour</h3>
-                <p className="text-muted-foreground mb-6">
-                  Acclaimed as the Land of Legends—culture, landscapes, and hospitality surrounded by Rakaposhi, Diran,
-                  Spantik, Shishper, Ultar and more. Lakes, glaciers, unique architecture, and vibrant community life.
-                </p>
-                <div className="flex flex-wrap gap-3 mb-4">
-                  <span className="inline-flex items-center text-xs px-3 py-1 rounded-full bg-muted text-foreground">Best: Mar–Nov</span>
-                  <span className="inline-flex items-center text-xs px-3 py-1 rounded-full bg-muted text-foreground">Region: Hunza, GB</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Link to="/destination/hunza-valley" className="inline-flex items-center justify-center px-5 py-2 rounded-md bg-primary text-primary-foreground hover:opacity-90 transition">
-                    Read Guide
-                  </Link>
-                  <Link to="/contact-us" className="inline-flex items-center justify-center px-5 py-2 rounded-md border border-input hover:bg-muted/50 transition">
-                    Book with Mazano
-                  </Link>
-                </div>
-              </div>
-            </article>
-
-            {/* Card 3: Latobah (Rupal Valley, Nanga Parbat) */}
-            <article className="grid grid-rows-[auto,1fr] gap-4">
-              <div className="relative h-56 md:h-64 rounded-xl overflow-hidden shadow-sm">
-                <img
-                  src={latobahCover}
-                  alt="Latobah (Rupal Valley, Nanga Parbat)"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-              </div>
-              <div className="flex flex-col justify-center">
-                <div className="uppercase tracking-wide text-sm text-secondary font-semibold mb-2">Popular Place</div>
-                <h3 className="text-2xl font-bold text-foreground mb-3">Latobah (Rupal Valley, Nanga Parbat)</h3>
-                <p className="text-muted-foreground mb-6">
-                  A high alpine meadow above the Bazhin Glacier, facing the legendary Rupal Face of Nanga Parbat. Wide
-                  pastures, glacier-fed streams, and panoramic views—ideal for trekkers seeking raw, crowd-free scenery.
-                </p>
-                <div className="flex flex-wrap gap-3 mb-4">
-                  <span className="inline-flex items-center text-xs px-3 py-1 rounded-full bg-muted text-foreground">Best: mid-Jun–Sep</span>
-                  <span className="inline-flex items-center text-xs px-3 py-1 rounded-full bg-muted text-foreground">Region: Rupal Valley, Astore</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Link to="/destination/latobah" className="inline-flex items-center justify-center px-5 py-2 rounded-md bg-primary text-primary-foreground hover:opacity-90 transition">
-                    Read Guide
-                  </Link>
-                  <Link to="/contact-us" className="inline-flex items-center justify-center px-5 py-2 rounded-md border border-input hover:bg-muted/50 transition">
-                    Book with Mazano
-                  </Link>
-                </div>
-              </div>
-            </article>
+      {/* Featured places */}
+      <section className="section bg-muted/40">
+        <div className="container mx-auto max-w-7xl px-4">
+          <SectionHeading
+            eyebrow="From our guides"
+            title="Places That Stay With You"
+            description="Field notes from the corners of Gilgit-Baltistan we know best."
+          />
+          <div className="grid gap-6 md:grid-cols-3">
+            {featuredPlaces.map((place, index) => (
+              <Reveal key={place.title} delay={index * 80}>
+                <article className="group h-full overflow-hidden rounded-2xl border border-border bg-card shadow-card card-lift hover:border-primary/40">
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <img
+                      src={place.image}
+                      alt={place.title}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="img-overlay absolute inset-0" />
+                    <span className="absolute left-4 top-4 chip bg-primary/95 text-white">
+                      {place.tag}
+                    </span>
+                  </div>
+                  <div className="p-6">
+                    <h3 className="font-display text-lg font-bold text-foreground">{place.title}</h3>
+                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                      {place.description}
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {place.meta.map((m) => (
+                        <span key={m} className="chip bg-muted text-foreground">{m}</span>
+                      ))}
+                    </div>
+                    <Link
+                      to={place.to}
+                      className="mt-5 inline-flex items-center gap-1 text-sm font-bold text-primary"
+                    >
+                      Read the guide <ArrowUpRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -218,6 +285,10 @@ const Index = () => {
       <WhyBookWithUs />
       <EnquiryForm />
       <FAQ />
+      <CTABand
+        title="The Mountain Is Calling. Answer It."
+        description="Talk to a licensed expedition expert and start building your Pakistan adventure today."
+      />
       <Footer />
     </div>
   );

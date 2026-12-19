@@ -14,6 +14,7 @@ import { Clock, Users, MapPin, Calendar, Star, Mail, Tag, ChevronDown } from "lu
 import ShareBookingButtons from "@/components/ShareBookingButtons";
 import GoogleReviews from "@/components/GoogleReviews";
 import ReviewQRCode from "@/components/ReviewQRCode";
+import CTABand from "@/components/CTABand";
 import fmImg1 from "@/assets/Fairy Meadows Trek/1647270477-fairy_meadows_and_the_view_of_nanga_parbat.webp";
 import fmImg2 from "@/assets/Fairy Meadows Trek/Nanga-Parbat-base-camp-trek-in-Pakistan-scaled.jpg";
 import fmImg3 from "@/assets/Fairy Meadows Trek/fairy-meadows-tour-package-3.jpg";
@@ -502,17 +503,17 @@ const TrekDetail = () => {
       <Breadcrumbs items={[{ label: "Trekkings", to: "/trekkings" }, { label: titleCase(trek.title) }]} />
 
       {/* Hero Section */}
-      <section className="relative h-96 overflow-hidden">
-        <img src={trek.images[0]} alt={`${titleCase(trek.title)} trekking in Pakistan`} loading="eager" decoding="async" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-hero flex items-center">
+      <section className="relative h-[440px] overflow-hidden md:h-[540px]">
+        <img src={trek.images[0]} alt={`${titleCase(trek.title)} trekking in Pakistan`} loading="eager" ref={(el) => el?.setAttribute("fetchpriority", "high")} decoding="async" className="h-full w-full object-cover animate-drift" />
+        <div className="absolute inset-0 bg-gradient-hero flex items-end pb-12">
           <div className="container mx-auto px-4 max-w-7xl">
-            <div className="text-white">
+            <div className="text-white animate-fade-up">
               {trek.elevation && (
-                <Badge variant="secondary" className="mb-4">
+                <Badge className="mb-4 border-0 bg-primary/95 text-white">
                   {trek.elevation}
                 </Badge>
               )}
-              <h1 className="text-4xl md:text-6xl font-bold mb-4">{trek.title}</h1>
+              <h1 className="font-display text-4xl font-extrabold leading-tight mb-4 md:text-6xl">{trek.title}</h1>
               <div className="flex flex-wrap gap-6 text-lg">
                 <div className="flex items-center space-x-2">
                   <Clock className="h-5 w-5" />
@@ -763,6 +764,13 @@ const TrekDetail = () => {
         </div>
       </section>
 
+      <CTABand
+        eyebrow="Your next trail awaits"
+        title={`Walk Into ${trek.title}`}
+        description="Check dates, preparation and availability with a local expedition expert."
+        primaryLabel="Enquire Now"
+        primaryHref="/contact-us"
+      />
       <Footer />
     </div>
   );
