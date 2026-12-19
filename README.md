@@ -49,7 +49,7 @@ All booking enquiries are collected through a single Google Form so responses ar
 
 The URL is centralised in `src/lib/enquiry.ts`. The contact page embeds the form, and booking buttons on expedition/trek/destination pages link to it directly. WhatsApp and email remain available as alternatives.
 
-> The Google Form must allow public responses: in **Form settings → Responses**, set *Collect email addresses* to a non-verified option. "Verified" forces visitors to sign in before submitting.
+> Verified: the form accepts public responses without requiring a Google sign-in. If sign-in is ever re-enabled, fix it in **Form settings → Responses → Collect email addresses** (use a non-verified option).
 
 ## License
 
