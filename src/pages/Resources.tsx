@@ -188,8 +188,67 @@ const Resources = () => {
         </div>
       </section>
 
-      {/* Tips */}
+      {/* Budget guide */}
       <section className="section bg-background">
+        <div className="container mx-auto max-w-7xl px-4">
+          <SectionHeading
+            eyebrow="Transparent pricing"
+            title="Trip Budgets At A Glance"
+            description="Indicative per-person prices in USD, benchmarked against leading Pakistan operators. Final quotes depend on dates, group size and inclusions."
+          />
+
+          <Reveal>
+            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
+              <div className="grid grid-cols-1 border-b border-border bg-muted/40 px-6 py-4 text-xs font-bold uppercase tracking-wider text-muted-foreground md:grid-cols-[2fr_1fr_1.4fr]">
+                <span>Adventure</span><span>Typical budget</span><span className="hidden md:block">Best for</span>
+              </div>
+              {[
+                { name: "8000m Peak Expeditions", price: "$10,900 – $12,500", fit: "Experienced high-altitude climbers" },
+                { name: "High-Altitude Treks", price: "$1,250 – $3,900", fit: "Fit trekkers, from first-timers to experts" },
+                { name: "Cultural & Holiday Tours", price: "$650 – $1,350", fit: "Families, couples and small groups" },
+                { name: "Short Destination Tours", price: "$180 – $650", fit: "1–6 day add-ons and city breaks" },
+              ].map((row, i) => (
+                <div key={row.name} className={`grid grid-cols-1 gap-1 px-6 py-5 md:grid-cols-[2fr_1fr_1.4fr] md:items-center ${i % 2 ? "bg-muted/20" : ""}`}>
+                  <span className="font-display font-bold text-foreground">{row.name}</span>
+                  <span className="font-bold text-primary">{row.price}</span>
+                  <span className="text-sm text-muted-foreground">{row.fit}</span>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <Reveal>
+              <div className="h-full rounded-2xl border border-border bg-card p-6 shadow-card">
+                <h3 className="flex items-center gap-2 font-display font-bold text-emerald-600">
+                  <CheckCircle className="h-5 w-5" /> Usually included
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  Government permits, licensed local guides, porters, camping and communal gear,
+                  meals on trek, ground transport and airport transfers.
+                </p>
+              </div>
+            </Reveal>
+            <Reveal delay={80}>
+              <div className="h-full rounded-2xl border border-border bg-card p-6 shadow-card">
+                <h3 className="flex items-center gap-2 font-display font-bold text-secondary">
+                  <AlertTriangle className="h-5 w-5" /> Usually excluded
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  International flights, personal climbing gear, travel and rescue insurance,
+                  visa fees, gratuities and optional extras.
+                </p>
+              </div>
+            </Reveal>
+          </div>
+          <p className="mt-5 text-center text-xs text-muted-foreground">
+            Prices are per person in USD based on double occupancy and are subject to seasonal change. Private departures and custom itineraries are quoted individually.
+          </p>
+        </div>
+      </section>
+
+      {/* Tips */}
+      <section className="section bg-muted/40">
         <div className="container mx-auto max-w-7xl px-4">
           <SectionHeading
             eyebrow="Know before you go"

@@ -29,7 +29,7 @@ const featuredTours = [
     image: hunzaCover,
     rating: 4.8,
     reviews: 234,
-    price: "$500",
+    price: "$1,250",
   },
   {
     id: "skardu-deosai-tour",
@@ -46,7 +46,7 @@ const featuredTours = [
     image: mountainImage,
     rating: 4.7,
     reviews: 156,
-    price: "$500",
+    price: "$1,350",
   },
   {
     id: "lahore-cultural-tour",
@@ -63,7 +63,7 @@ const featuredTours = [
     image: lahoreCover,
     rating: 4.6,
     reviews: 298,
-    price: "$600",
+    price: "$650",
   },
 ];
 

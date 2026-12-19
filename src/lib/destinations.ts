@@ -158,7 +158,7 @@ export const destinations: Destination[] = [
     attractions: ["Shangrila Resort", "Skardu Fort", "Satpara Lake", "Cold Desert"],
     bestTime: "Apr-Oct",
     duration: "4 Days",
-    price: "$480",
+    price: "$520",
     pickupLocation: "Skardu Airport",
     itinerary: [
       { day: 1, title: "Arrival & City Tour", description: "Skardu Fort, bazaar, local dinner." },
@@ -178,7 +178,7 @@ export const destinations: Destination[] = [
     attractions: ["Baltit Fort", "Altit Fort", "Rakaposhi View", "Apricot Orchards"],
     bestTime: "Mar-Nov",
     duration: "4 Days",
-    price: "$500",
+    price: "$550",
     pickupLocation: "Gilgit Airport",
     itinerary: [
       { day: 1, title: "Altit & Baltit", description: "Visit both forts, Royal gardens." },
@@ -242,7 +242,7 @@ export const destinations: Destination[] = [
     ],
     bestTime: "May-Oct",
     duration: "3–5 Days",
-    price: "$0",
+    price: "$650",
     pickupLocation: "Gilgit / Hunza (Passu–Gulmit corridor)",
     whyVisit:
       "Straight away, Shimshal is not a casual, easy-to-reach destination. Getting to this valley requires effort and going out of your way, and more than likely braving danger to some degree. Experiencing Shimshal, peeling back its many layers, and soaking in its exquisite, remote beauty requires a level of commitment that pays off in a BIG way. Shimshal is for adventurous visitors looking for epic treks, an escape from civilization, and plenty of peaceful places to relax in silence. Jagged peaks, vast landscapes, the potential to see exotic wildlife, and the risk of danger await. If that appeals and you want to get away from Hunza’s often-stifling crowds, Shimshal is the place to be.",
@@ -276,7 +276,7 @@ export const destinations: Destination[] = [
     ],
     bestTime: "mid-Jun to early Sep",
     duration: "6 Days",
-    price: "$500",
+    price: "$650",
     pickupLocation: "Islamabad",
     whyVisit:
       "Latobah offers a serene and authentic high-altitude experience on the Rupal Face of Nanga Parbat. It is ideal for trekkers seeking solitude, dramatic mountain scenery, and a close connection with Pakistan's raw alpine landscapes. Located just above the Bazhin Glacier and opposite Herligkoffer Base Camp, Latobah serves as a major base for trekkers approaching the Rupal Face of Nanga Parbat. The site combines dramatic alpine scenery, expansive grassy pastures, and proximity to glacier routes, making it a key stop for high-altitude expeditions and adventure travelers.",
@@ -339,7 +339,7 @@ export const destinations: Destination[] = [
     ],
     bestTime: "May-Sep",
     duration: "5 Days",
-    price: "$450",
+    price: "$550",
     pickupLocation: "Islamabad Airport",
     whyVisit: "Nestled in the Gilgit-Baltistan region, Astore Valley is a breathtaking destination offering lush green meadows, towering mountains, crystal-clear lakes, and vibrant culture. Known as the gateway to Nanga Parbat (8,126m), the ninth-highest peak in the world, Astore is perfect for trekkers, adventure seekers, and nature lovers. From the mesmerizing Rama Lake to the stunning Deosai Plains, Astore Valley is a must-visit for those looking to explore Pakistan's untouched beauty.",
     whenToVisitDetailed: "The best time to visit Astore Valley is from May to September when the weather is pleasant and the roads are accessible. During these months, the valleys are lush green, and the flowers are in full bloom. Winter months (November to March) bring heavy snowfall, making the region inaccessible. Spring (April) and autumn (October) are also good times to visit, with clear skies and moderate temperatures.",

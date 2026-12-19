@@ -116,7 +116,7 @@ const treks: Record<string, TrekData> = {
       aroundNpImg8
     ],
     bestTime: "June to September",
-    price: "$4500",
+    price: "$3,900",
     emails: [
       "akhtar_nangaparbat@yahoo.com",
       "akhtarnagabarbat@gmail.com"
@@ -158,7 +158,7 @@ const treks: Record<string, TrekData> = {
       "Rush Phari Trek in the Karakoram (Rush Phari means sparkling Lake), is one of the most recommended treks for those who want to have a first time trekking experience with a life long pleasant memory. We walk on glaciers, through villages to a look at the real life of those living at foot steps of mighty glaciers along the irrigated terraced fields with the impressive view of the mighty Karakoram Mountains from summit of Rush Peak (5098 Meters). It is the junction of two famous glaciers of Barpu and Bualter. It is interesting that local legends talk about the gender of these glaciers of being male and female and also about their meeting and birth of the new glaciers. Our trek starts at Hoper, a marvelous valley with green fields and fruit orchards which is also famous for its potato seeds which are exported to other parts of Pakistan especially in the Northern Areas. If you have enough skill you can climb Push Peak.",
     images: [rushImg1, rushImg3],
     bestTime: "June to October",
-    price: "$1150",
+    price: "$1,250",
     itinerary: [
       { day: "1", title: "Islamabad - Arrival at Islamabad. Transfer to Hotel." },
       { day: "2", title: "Islamabad - Chilas - Drive to Chilas 8-10hrs. Overnight at hotel." },
@@ -190,7 +190,7 @@ const treks: Record<string, TrekData> = {
       "Ancient Wakhan Corridor is truly one of the finest treks offered within Hindukush Range in Pakistan, exploring an area visited by very few tourists as it has recently been opened for foreigners. We trek through the beautiful and scenic mountain villages in Chitral valley under the shadow of Tirichmir peak rising to 7708 meters, the highest peak in the Hindukush range. Alexander the great passed through this mountain range in 326 B.C leaving behind Greek traditions and customs, which to this day are reflected in the indigenous tribes residing in isolated Kalash valleys. After driving through the fabulous Hindukush and Hindu Raj mountains we reach the Yarkhun valley from where the exciting trek begins.\nFrom here you trek on one of the offshoots of the legendry Silk Road, traversed by camels and yak caravans of ancient times from the bazaars of Samarkand and Bukhara of central Asia to the Indian Sub Continent. It's an enchanting land of extensive high grazing pastures with serene lakes set against the back drop of high towering snow caped peaks and evergreen meadows.\nThe locals call this the roof of the world as it serves the beautiful landscape, large herds of Yaks, goats and sheep can be seen grazing across the fertile and sweet grassy meadows of this high plateau. From here we trek down to the Ishkoman valley or ascend to the path leading to Chilinji Pass at 5290 meters and enter Chupurson valley in upper Hunza. The trek ends at Babagundi Ziarat, an ancient Sufi shrine with a large following. From here you drive by jeep to the Karakoram Highway and proceed to Hunza and Gilgit.",
     images: [wakhan1, wakhan2, wakhan3, wakhan4],
     bestTime: "June to October",
-    price: "$2300",
+    price: "$2,650",
     emails: [
       "akhtar_nangaparbat@yahoo.com",
       "akhtarnagabarbat@gmail.com"
@@ -232,7 +232,7 @@ const treks: Record<string, TrekData> = {
     description:
       "Fairy Meadows Trek offers an adventure of a lifetime in just 5 days. It offers a drive along Indus River, a small hike, a view of Nanga Parbat (8126m), clear view of stars and short hikes in to meadows through small valleys of diamer district. Fairy Meadows Trek starts with a jeep ride from Raikot Bridge to Tatu Village. The first stop of the trek is Chilas, a city located in the region of Gilgit-Baltistan.\n\nThere are three ways to reach Chilas for the Fairy Meadows Trek, the first one and most feasible in terms of exploring scenic beauty is via NaranKaghan. It takes about 10-12 hrs to reach Chilas via Naran-Kaghan and Babusar Top. Second option is via Karakoram Highway. Babusar Top is closed due to heavy snowfall in winters from November to May, so the alternate route that adventurer's take is via Karakoram Highway through Mansehra, Besham and Kohistan region. This route take about 14-16 hours from Islamabad. Third option is to take a one hour flight from Islamabad to Gilgit and a 2-3 hour drive to Chilas by road.\n\nThe best time to do this trek is from April-September, the greenery of the meadows with snow on the top of the mountains takes you close to nature, away from hectic urban life. Any health person can do this trek, it is an easy, short and perfect for beginners. This trek also offers a lot of adventure. The jeep track from Raikot Bridge to Tatu village is one of the most dangerous jeep tracks in the world, yet the local jeep driver will drive like a walk in the park.",
     bestTime: "June to September",
-    price: "2300$",
+    price: "$1,650",
     images: [fmImg1, fmImg2, fmImg3, fmImg4, fmImg5, fmImg6],
     emails: [
       "akhtar_nangaparbat@yahoo.com",
@@ -265,7 +265,7 @@ const treks: Record<string, TrekData> = {
       "Biafo & Hispar Glaciers have a total length of 126 km and are the longest of their kind outside of the Polar Regions. They meet at the 5,150 m high Hispar Pass. This immense highway of ice and rock connects the antique kingdoms of Nagar in the West and Askoli (little Tibet) in the East. This route was extensively used to connect the Silk Route with the Indian Sub-Continent, China and Tibet. Mr. H.W. Tilman, an English trekker, claimed in 1937 that he had seen the footprints of Yeti on the glacier. The same way served the people of Hunza to invade Askoli. Later it was used as a more progressive way between Hunza and Askoli and the people of Hunza came over to Askoli to play Polo with them. This life-long trekking experience ends at the beautiful Hunza Valley, the Valley of Eternal Youth and home of the most progressive people compared with other parts of the Northern Areas. The people of Hunza are known for their longevity. In Karimabad we visit Altit and Baltit Fort and enjoy the unforgettable view from the roof-top of Baltit on Rakaposhi and Diran. Glaciologists after conducting tests on the Snow Lake confirmed that the thickness of snow is one mile. Here one can observe the rare species of animals in abundance like Snow Leopards, Himalayan Bears, Ibex, Markhore and some times the Marco Polo Sheep.",
     images: [snow1, snow2, snow3, snow4, snow5, snow6, snow7, snow8],
     bestTime: "July to September",
-    price: "$3500",
+    price: "$3,450",
     emails: [
       "akhtar_nangaparbat@yahoo.com",
       "akhtarnagabarbat@gmail.com"
@@ -310,7 +310,7 @@ const treks: Record<string, TrekData> = {
       "K2 Gondogoro La Trek is a popular adventurous trek. This Trek takes you through some of the most stunning scenery in the Karakoram Mountains, Including K2 Base Camp, Gondogoro La pass, and the Baltoro Glacier. K2 and Gondogoro La Trek, interesting and challenging trek for passionate trekkers. It brings you landscapes where four 8000 meters peaks give a breathtaking view. It is one of the most famous and impressive trek routes in Pakistan. Highlights: Panoramic Flight over the Mighty Nanga Parbat. Concordia: View of four 8000m Mountain Peaks, Broad Peak, Gasherbrums, and K2. Walk on the Baltoro Glacier – one of the longest glaciers outside the polar regions. One of the world's most interesting treks. Cultural interactions.",
     images: [ggl1, ggl2, ggl3, ggl4, ggl5, ggl6],
     bestTime: "June to September",
-    price: "$4800",
+    price: "$2,850",
     emails: [
       "akhtar_nangaparbat@yahoo.com",
       "akhtarnagabarbat@gmail.com"
@@ -366,7 +366,7 @@ const treks: Record<string, TrekData> = {
       k2Exp2
     ],
     bestTime: "June to September",
-    price: "$4500",
+    price: "$2,450",
     emails: [
       "akhtar_nangaparbat@yahoo.com",
       "akhtarnagabarbat@gmail.com"
@@ -409,7 +409,7 @@ const treks: Record<string, TrekData> = {
       "Rakaposhi peak 7788meters high above sea level located in the Karakoram range, is one of the most beautiful and easy accessible to any other mountain peaks in Karakoram this beautiful peak can be seen from all directions and surrounding valleys.\nDiran peak 7200 meters above sea level in the same Rakaposhi massive and junction of two glaciers from Rakaposhi and Diran peaks provides a magnificent view of both peaks and glaciers. The lush and green meadows and ablation valleys around this mountain range offers a thrilling adventure for the nature lovers.\n\nPlease Note:\nThe above itinerary is not a fixed programme but is intended to give an indication of the likely events during the expedition. Please note that because of the nature of mountaineering on 8,000m peaks, it will be necessary to have a flexible plan in order to take the best advantage of situations as they present themselves. Any changes to the itinerary will be made with a view to maximizing the benefit to the team members and of ensuring their eventual success on the mountain.",
     images: [rdbImg1, rdbImg2, rdbImg3, rdbImg4, rdbImg5, rdbImg6, rdbImg7],
     bestTime: "June to October",
-    price: "$2200",
+    price: "$1,950",
     emails: [
       "akhtar_nangaparbat@yahoo.com",
       "akhtarnagabarbat@gmail.com"

@@ -53,7 +53,7 @@ export const expeditions: Expedition[] = [
     description:
       "Broad Peak is the 12th highest mountain in the world at 8,047 metres. First ascended in 1957, it offers a challenging yet achievable 8000m summit experience.",
     image: broadPeakImage,
-    price: "$11,900",
+    price: "$11,500",
   },
   {
     id: "nanga-parbat-expedition",
@@ -69,7 +69,7 @@ export const expeditions: Expedition[] = [
     description:
       "Known as the 'Killer Mountain', Nanga Parbat is the ninth highest mountain in the world. A formidable challenge requiring extensive mountaineering experience.",
     image: nangaParbatImage,
-    price: "$11,500",
+    price: "$11,200",
   },
   {
     id: "gasherbrum-i-expedition",
@@ -101,7 +101,7 @@ export const expeditions: Expedition[] = [
     description:
       "Often considered the most accessible of the 8000m peaks, Gasherbrum II provides excellent training for aspiring high-altitude mountaineers.",
     image: gasherbrumImage,
-    price: "$11,200",
+    price: "$10,900",
   },
   {
     id: "hunza-valley-tour",
@@ -117,7 +117,7 @@ export const expeditions: Expedition[] = [
     description:
       "Discover the enchanting Hunza Valley with its ancient forts, apricot orchards, and warm hospitality. Perfect for families and cultural enthusiasts.",
     image: hunzaCover,
-    price: "$500",
+    price: "$1,250",
   },
   {
     id: "skardu-deosai-tour",
@@ -133,7 +133,7 @@ export const expeditions: Expedition[] = [
     description:
       "Experience the Land of Giants - Deosai Plains, with its wildflower meadows and wildlife including the Himalayan brown bear.",
     image: deosaiCover,
-    price: "$500",
+    price: "$1,350",
   },
   {
     id: "lahore-cultural-tour",
@@ -149,7 +149,7 @@ export const expeditions: Expedition[] = [
     description:
       "Tour of Lahore is a must if you are in town for a few days. Lahore (Punjab province’s capital) is also famous for its culture and traditions. The city has been a hub of arts, literature, and music for centuries and has produced many renowned artists and writers. Lahore is also renowned for its spicy and flavorful cuisine, which is a mix of traditional Pakistani and Mughlai dishes. The city’s bazaars, including the famous Anarkali bazaar, offer a wide range of street food such as fried fish and spicy kebabs, as well as traditional dishes like haleem and biryani. Lahore also has many monuments and attractions, making it a reasonable tourist destination for visitors from all over the world. Three day tour of Lahore is a guided sightseeing tour offered by Mazeno Adventures Tours.",
     image: lahoreCover,
-    price: "$600",
+    price: "$650",
   },
 ];
 

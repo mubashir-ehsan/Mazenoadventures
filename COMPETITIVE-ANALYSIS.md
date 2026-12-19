@@ -34,6 +34,33 @@
 
 Build passes, lint has **0 errors**.
 
+## Pricing benchmark & final budgets (USD, per person)
+
+Source points gathered from competitor sites (mainly Adventure Pakistan, the most transparent; Rupal/8K publish "enquire for price" on most pages):
+
+| Offering | Market reference | Mazano final | Decision |
+| --- | --- | --- | --- |
+| K2 expedition (47d) | $13,000 (Adventure Pakistan, 60d) | **$12,500** | Slightly undercut while keeping local-guide support |
+| Broad Peak (45d) | ~$11–12k market | **$11,500** | Competitive |
+| Nanga Parbat (40d) | ~$11–12k market | **$11,200** | Competitive |
+| Gasherbrum I / II | ~$11–12k market | **$11,800 / $10,900** | Tiered by difficulty |
+| K2 Base Camp trek | $2,100–$2,300 | **$2,450** | Was $4,500 (≈2× market) — corrected |
+| Gondogoro La trek | $2,355 | **$2,850** | Was $4,800 — corrected, premium for technical pass |
+| Snow Lake trek | $3,150 | **$3,450** | Kept close to market |
+| Fairy Meadows / Nanga Parbat BC | $1,900 | **$1,650** | Was $2,300 — now accessible |
+| Around Nanga Parbat (21d) | ~$4k technical circuit | **$3,900** | Corrected from $4,500 |
+| Wakhan Corridor | ~$2.3k | **$2,650** | Remote-area premium |
+| Rakaposhi & Diran BC | ~$2k | **$1,950** | Corrected |
+| Rush Phari Lake | ~$1.1k | **$1,250** | Minor increase |
+| Hunza Valley tour (6d) | $2,050 (4d) | **$1,250** | Was $500 — now credible without being inflated |
+| Skardu & Deosai (7d) | ~$1.3k | **$1,350** | Was $500 |
+| Lahore heritage (3d) | ~$600 | **$650** | Minor increase |
+| Short destination tours (1–6d) | $120–$150/day | **$180–$650** | Normalised; removed the `$0` on Shimshal (now $650) |
+
+Pricing is now consistent across listing cards, detail pages and structured data (no more `2300$` / `$0` inconsistencies). A "Trip Budgets At A Glance" table on `/resources` shows ranges and what is/isn't included.
+
+> These are indicative public "from" prices. Confirm final rates with the business before launch — season, group size and permit fees change year to year.
+
 ## What it takes to reach #1 (off-site — not code)
 
 Ranking is determined largely by authority and relevance signals outside this repository. The technical foundation is now in place; the following are the highest-leverage next steps:
