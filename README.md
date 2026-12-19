@@ -37,6 +37,10 @@ npm run preview
 - `src/pages/` route pages
 - `src/assets/` images and static assets
 
+## SEO
+
+Technical SEO (per-page metadata, structured data, sitemap, social preview, analytics) is implemented. See `SEO-IMPLEMENTATION.md` for what is live and the required deployment steps (domain, Search Console, GA4, Vercel indexability).
+
 ## License
 
 Copyright © Mazano Adventures. All rights reserved.

@@ -7,6 +7,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Filter, Plane, Camera, Heart, Users } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
+import { useSEO } from "@/hooks/use-seo";
+import { itemListSchema } from "@/lib/structured-data";
 import gasherbrumIExpedition1 from "@/assets/GASHERBRUM I EXPEDITION 1.jpg";
 import mountainImage from "@/assets/mountain.jpeg";
 import lahoreCover from "@/assets/lahoretour/lahore-tour-5.jpg";
@@ -67,6 +69,31 @@ const HolidayTours = () => {
       reviews: 298
     }
   ];
+
+  useSEO({
+    title: "Adventure & Holiday Tours in Pakistan | Mazano Adventures",
+    description:
+      "Cultural and nature holiday tours in Pakistan: Hunza, Skardu-Deosai and Lahore. Combine winter sports, skiing and mountaineering with your adventure holiday.",
+    keywords: [
+      "adventures in pakistan",
+      "holiday tours pakistan",
+      "hunza valley tour",
+      "skardu deosai tour",
+      "winter sports pakistan",
+      "skiing in pakistan",
+      "mountaineering service provider in pakistan",
+    ],
+    canonical: "/holiday-tours",
+    jsonLd: itemListSchema(
+      "Adventure & Holiday Tours in Pakistan",
+      "/holiday-tours",
+      featuredTours.map((tour) => ({
+        name: tour.title,
+        path: `/expedition/${tour.id}`,
+        image: tour.image,
+      }))
+    ),
+  });
 
   return (
     <div className="min-h-screen">

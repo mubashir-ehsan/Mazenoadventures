@@ -51,7 +51,9 @@ const TrekkingCard = ({
       <div className="relative">
         <img 
           src={image} 
-          alt={title}
+          alt={`${title} — trekking adventure in Pakistan`}
+          loading="lazy"
+          decoding="async"
           className="w-full h-64 object-cover"
         />
         <div className="absolute top-4 left-4">
@@ -147,7 +149,7 @@ const TrekkingCard = ({
               </DialogHeader>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="rounded-md overflow-hidden">
-                  <img src={image} alt={title} className="w-full h-56 object-cover" />
+                  <img src={image} alt={`${title} in Pakistan`} loading="lazy" decoding="async" className="w-full h-56 object-cover" />
                 </div>
                 <div className="space-y-3 text-sm">
                   <div className="flex items-center space-x-2"><Clock className="h-4 w-4 text-primary" /><span>{duration}</span></div>

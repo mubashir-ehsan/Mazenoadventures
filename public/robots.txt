@@ -12,6 +12,10 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /*?utm_
 
-# Sitemap
+Host: https://www.mazenoadventures.com
+
+# Sitemaps
 Sitemap: https://www.mazenoadventures.com/sitemap.xml

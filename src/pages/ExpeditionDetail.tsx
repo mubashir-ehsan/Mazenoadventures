@@ -8,6 +8,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Clock, Users, MapPin, Calendar, Star, CheckCircle, XCircle, Gift } from "lucide-react";
 import k2Image from "@/assets/k2-expedition.jpg";
 import { expeditionsById } from "@/lib/expeditions";
+import { useSEO } from "@/hooks/use-seo";
+import { breadcrumbSchema, touristTripSchema } from "@/lib/structured-data";
+import { cleanDescription, titleCase } from "@/lib/seo";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import k2Img1 from "@/assets/k2 expedition 1.jpg";
 import k2Img2 from "@/assets/k2 expedition 2.jpg";
 import k2Img3 from "@/assets/k2 expedition 3.jpg";
@@ -279,17 +283,58 @@ const ExpeditionDetail = () => {
         { day: 47, title: "Fly back to home", description: "Departure from Islamabad" }
       ];
 
+  const path = `/expedition/${expedition.id}`;
+  const seoTitle = `${titleCase(displayTitle)} | Mazano Adventures`;
+
+  useSEO({
+    title: seoTitle,
+    description: cleanDescription(
+      `${expedition.peak} ${isTour ? "tour" : "expedition"} in Pakistan: ${expedition.duration} with expert guides from Mazano Adventures. ${expedition.description}`
+    ),
+    keywords: [
+      `${expedition.peak.toLowerCase()} expedition pakistan`,
+      `${expedition.peak.toLowerCase()} tour`,
+      "expeditions in pakistan",
+      "mountaineering service provider in pakistan",
+      "adventures in pakistan",
+      "karakoram mountaineering",
+      expedition.tourType,
+    ],
+    canonical: path,
+    image: expedition.image,
+    imageAlt: `${titleCase(displayTitle)} in Pakistan`,
+    type: "article",
+    jsonLd: [
+      touristTripSchema({
+        name: titleCase(displayTitle),
+        description,
+        path,
+        image: expedition.image,
+        durationDays: parseInt(expedition.duration, 10),
+        price: expedition.price,
+        locationName: expedition.peak,
+        region: "Gilgit-Baltistan",
+        tourType: isTour ? "CulturalTourist" : "AdventureSeeker",
+      }),
+      breadcrumbSchema([
+        { name: "Expeditions", path: "/expeditions" },
+        { name: titleCase(displayTitle), path },
+      ]),
+    ],
+  });
+
   return (
     <div className="min-h-screen">
       <Navigation />
+      <Breadcrumbs items={[{ label: "Expeditions", to: "/expeditions" }, { label: titleCase(displayTitle) }]} />
       
       {/* Hero Section */}
       <section className="relative h-96 overflow-hidden">
         <img 
           src={expedition.image} 
-          alt={expedition.title}
+          alt={`${titleCase(displayTitle)} in Pakistan`}
           className="w-full h-full object-cover"
-          loading="lazy"
+          loading="eager"
           decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-hero flex items-center">

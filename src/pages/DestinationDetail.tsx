@@ -10,6 +10,10 @@ import ShareBookingButtons from "@/components/ShareBookingButtons";
 import GoogleReviews from "@/components/GoogleReviews";
 import ReviewQRCode from "@/components/ReviewQRCode";
 import { destinationsById } from "@/lib/destinations";
+import { useSEO } from "@/hooks/use-seo";
+import { breadcrumbSchema, placeSchema } from "@/lib/structured-data";
+import { cleanDescription } from "@/lib/seo";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 const DestinationDetail = () => {
   const { id } = useParams();
@@ -21,6 +25,41 @@ const DestinationDetail = () => {
     : Array.from({ length: 6 }, () => destination.image);
 
   const displayTitle = destination.title;
+
+  const path = `/destination/${destination.id}`;
+
+  useSEO({
+    title: `${displayTitle} | Mazano Adventures`,
+    description: cleanDescription(
+      `${displayTitle} travel guide by Mazano Adventures. ${destination.description} Plan your adventure with expert local guides.`
+    ),
+    keywords: [
+      `${destination.title.toLowerCase()} pakistan`,
+      "destinations in pakistan",
+      "adventures in pakistan",
+      "mountaineering service provider in pakistan",
+      "winter sports pakistan",
+      destination.region || "gilgit baltistan",
+    ],
+    canonical: path,
+    image: destination.image,
+    imageAlt: `${displayTitle}, Pakistan`,
+    type: "article",
+    jsonLd: [
+      placeSchema({
+        name: displayTitle,
+        description: destination.description,
+        path,
+        image: destination.image,
+        region: destination.region,
+        locality: destination.location,
+      }),
+      breadcrumbSchema([
+        { name: "Destinations", path: "/destinations" },
+        { name: displayTitle, path },
+      ]),
+    ],
+  });
 
   const priceIncludes = [
     "Accommodation (as per plan)",
@@ -46,14 +85,15 @@ const DestinationDetail = () => {
   return (
     <div className="min-h-screen">
       <Navigation />
+      <Breadcrumbs items={[{ label: "Destinations", to: "/destinations" }, { label: displayTitle }]} />
 
       {/* Hero Section */}
       <section className="relative h-96 overflow-hidden">
         <img 
           src={destination.image} 
-          alt={destination.title}
+          alt={`${displayTitle}, Pakistan`}
           className="w-full h-full object-cover"
-          loading="lazy"
+          loading="eager"
           decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-hero flex items-center">

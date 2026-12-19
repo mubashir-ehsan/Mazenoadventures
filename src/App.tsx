@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import DefaultSEO from "@/components/DefaultSEO";
 import GlobalImagePreview from "@/components/GlobalImagePreview";
 import ScrollToTop from "@/components/ScrollToTop";
+import Analytics from "@/components/Analytics";
 import Index from "./pages/Index";
 import Expeditions from "./pages/Expeditions";
 import ExpeditionDetail from "./pages/ExpeditionDetail";
@@ -30,6 +31,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <DefaultSEO />
+          <Analytics />
           <ScrollToTop />
           <Routes>
             <Route path="/" element={<Index />} />

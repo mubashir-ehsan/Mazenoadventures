@@ -1,4 +1,8 @@
 import { useParams } from "react-router-dom";
+import { useSEO } from "@/hooks/use-seo";
+import { breadcrumbSchema, touristTripSchema } from "@/lib/structured-data";
+import { cleanDescription, titleCase } from "@/lib/seo";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -429,6 +433,50 @@ const treks: Record<string, TrekData> = {
 const TrekDetail = () => {
   const { id } = useParams();
   const trek = id ? treks[id] : undefined;
+  const path = `/trek/${id || ""}`;
+
+  useSEO({
+    title: trek ? `${titleCase(trek.title)} | Mazano Adventures` : "Trek Not Found | Mazano Adventures",
+    description: trek
+      ? cleanDescription(
+          `${titleCase(trek.title)} in Pakistan: ${trek.duration} guided adventure trek with expert local guides. ${trek.description}`
+        )
+      : "The trek you requested could not be found on Mazano Adventures.",
+    keywords: trek
+      ? [
+          `${trek.title.toLowerCase()} pakistan`,
+          "adventures in pakistan",
+          "trekking in pakistan",
+          "mountaineering service provider in pakistan",
+          "winter sports pakistan",
+          "karakoram trekking",
+        ]
+      : [],
+    canonical: trek ? path : "/trekkings",
+    robots: trek ? undefined : "noindex, follow",
+    image: trek?.images[0],
+    imageAlt: trek ? `${titleCase(trek.title)} in Pakistan` : undefined,
+    type: "article",
+    jsonLd: trek
+      ? [
+          touristTripSchema({
+            name: titleCase(trek.title),
+            description: trek.description,
+            path,
+            image: trek.images[0],
+            durationDays: parseInt(trek.duration, 10),
+            price: trek.price,
+            locationName: trek.title,
+            region: "Gilgit-Baltistan",
+            tourType: "HikingEnthusiast",
+          }),
+          breadcrumbSchema([
+            { name: "Trekkings", path: "/trekkings" },
+            { name: titleCase(trek.title), path },
+          ]),
+        ]
+      : undefined,
+  });
 
   if (!trek) {
     return (
@@ -451,10 +499,11 @@ const TrekDetail = () => {
   return (
     <div className="min-h-screen">
       <Navigation />
+      <Breadcrumbs items={[{ label: "Trekkings", to: "/trekkings" }, { label: titleCase(trek.title) }]} />
 
       {/* Hero Section */}
       <section className="relative h-96 overflow-hidden">
-        <img src={trek.images[0]} alt={trek.title} className="w-full h-full object-cover" />
+        <img src={trek.images[0]} alt={`${titleCase(trek.title)} trekking in Pakistan`} loading="eager" decoding="async" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-hero flex items-center">
           <div className="container mx-auto px-4 max-w-7xl">
             <div className="text-white">

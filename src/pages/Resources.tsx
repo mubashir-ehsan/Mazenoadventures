@@ -4,8 +4,24 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { FileText, Shield, Plane, AlertTriangle, Phone, MapPin, Clock, CheckCircle } from "lucide-react";
+import { useSEO } from "@/hooks/use-seo";
 
 const Resources = () => {
+  useSEO({
+    title: "Travel Resources & Visa Guide | Mazano Adventures Pakistan",
+    description:
+      "Plan your Pakistan adventure: visa steps, travel and high-altitude insurance, safety advice and emergency contacts from Mazano Adventures mountaineering experts.",
+    keywords: [
+      "pakistan visa for tourists",
+      "mountaineering insurance pakistan",
+      "adventure travel safety pakistan",
+      "expeditions in pakistan",
+      "winter sports pakistan",
+      "mountaineering service provider in pakistan",
+    ],
+    canonical: "/resources",
+  });
+
   const visaSteps = [
     {
       step: 1,

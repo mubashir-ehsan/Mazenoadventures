@@ -6,6 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Search, Filter, Mountain } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
+import { useSEO } from "@/hooks/use-seo";
+import { itemListSchema } from "@/lib/structured-data";
 import k2BaseCampImage from "@/assets/k2-basecamp-trek.jpg";
 import gondogoroImage from "@/assets/gondogoro-trek.jpg";
 import fairyMeadowsImage from "@/assets/fairy-meadows.jpg";
@@ -173,6 +175,32 @@ const Trekkings = () => {
       price: "$1150"
     }
   ];
+
+  useSEO({
+    title: "Adventure Treks in Pakistan | K2 Base Camp & More | Mazano",
+    description:
+      "Discover guided adventure treks in Pakistan: K2 Base Camp, Fairy Meadows, Snow Lake and more. Expert local guides and full support from Mazano Adventures.",
+    keywords: [
+      "adventures in pakistan",
+      "trekking in pakistan",
+      "k2 base camp trek",
+      "fairy meadows trek",
+      "adventure treks pakistan",
+      "mountaineering service provider in pakistan",
+      "karakoram trekking",
+      "guided treks pakistan",
+    ],
+    canonical: "/trekkings",
+    jsonLd: itemListSchema(
+      "Adventure Treks in Pakistan",
+      "/trekkings",
+      allTreks.map((trek) => ({
+        name: trek.title,
+        path: `/trek/${trek.id}`,
+        image: trek.image,
+      }))
+    ),
+  });
 
   return (
     <div className="min-h-screen">

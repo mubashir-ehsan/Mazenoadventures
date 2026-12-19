@@ -6,6 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Search, Filter } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
+import { useSEO } from "@/hooks/use-seo";
+import { itemListSchema } from "@/lib/structured-data";
 import k2Expedition1 from "@/assets/k2 expedition 1.jpg";
 import k2Expedition2 from "@/assets/k2 expedition 2.jpg";
 import k2Expedition3 from "@/assets/k2 expedition 3.jpg";
@@ -116,6 +118,32 @@ const Expeditions = () => {
       reviews: 91
     }
   ];
+
+  useSEO({
+    title: "8000m Expeditions in Pakistan | Mountaineering | Mazano Adventures",
+    description:
+      "Guided K2, Broad Peak, Nanga Parbat and Gasherbrum expeditions in Pakistan. Expert Sherpas, full logistics and mountaineering support from Mazano Adventures.",
+    keywords: [
+      "expeditions in pakistan",
+      "k2 expedition pakistan",
+      "mountaineering service provider in pakistan",
+      "8000m peaks pakistan",
+      "broad peak expedition",
+      "nanga parbat expedition",
+      "gasherbrum expedition",
+      "guided mountaineering pakistan",
+    ],
+    canonical: "/expeditions",
+    jsonLd: itemListSchema(
+      "Mountaineering Expeditions in Pakistan",
+      "/expeditions",
+      expeditions.map((expedition) => ({
+        name: expedition.title,
+        path: `/expedition/${expedition.id}`,
+        image: expedition.image,
+      }))
+    ),
+  });
 
   return (
     <div className="min-h-screen">

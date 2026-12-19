@@ -5,6 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { useState } from "react";
+import { useSEO } from "@/hooks/use-seo";
+import { itemListSchema } from "@/lib/structured-data";
+import { destinations } from "@/lib/destinations";
 import { MapPin, Camera, Mountain, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import fairyMeadowsImage from "@/assets/fairy-meadows.jpg";
@@ -155,6 +158,31 @@ const Destinations = () => {
       sites: ["Taxila Museum", "Dharmarajika Stupa", "Sirkap", "Jaulian Monastery"]
     }
   ];
+
+  useSEO({
+    title: "Mountain Destinations in Pakistan | Mazano Adventures",
+    description:
+      "Explore K2, Hunza Valley, Fairy Meadows, Skardu and Deosai in Pakistan. Travel guides, winter sports and mountaineering adventures by Mazano Adventures.",
+    keywords: [
+      "destinations in pakistan",
+      "hunza valley pakistan",
+      "fairy meadows pakistan",
+      "skardu deosai",
+      "mountaineering service provider in pakistan",
+      "winter sports pakistan",
+      "adventures in pakistan",
+    ],
+    canonical: "/destinations",
+    jsonLd: itemListSchema(
+      "Mountain & Travel Destinations in Pakistan",
+      "/destinations",
+      destinations.map((destination) => ({
+        name: destination.title,
+        path: `/destination/${destination.id}`,
+        image: destination.image,
+      }))
+    ),
+  });
 
   return (
     <div className="min-h-screen">

@@ -8,34 +8,21 @@ The issue was that your React app uses client-side routing with `BrowserRouter`,
 
 ## Solution Implemented
 
-### 1. Created `vercel.json` Configuration
+### 1. `vercel.json` Configuration (current)
 ```json
 {
-  "routes": [
-    {
-      "src": "/sitemap.xml",
-      "dest": "/sitemap.xml"
-    },
-    {
-      "src": "/robots.txt", 
-      "dest": "/robots.txt"
-    },
-    {
-      "src": "/assets/(.*)",
-      "dest": "/assets/$1"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/index.html"
-    }
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/sitemap.xml", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] },
+    { "source": "/robots.txt", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }
+  ],
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
 ```
 
-This configuration tells Vercel:
-- Serve static files (sitemap.xml, robots.txt) directly
-- Serve assets from the assets directory
-- **Fallback all other routes to index.html** (this is the key fix)
+Static files (`sitemap.xml`, `robots.txt`, hashed assets, OG image) are served directly from `public/` and `dist/assets`; **all other routes fall back to `index.html`** so React Router can take over. The rewrite does not intercept real static files.
 
 ### 2. Added `public/_redirects` Fallback
 ```
@@ -96,6 +83,7 @@ The preview server is now running at http://localhost:4173. You can test:
 - The `_redirects` file provides additional compatibility
 - Your existing React Router setup remains unchanged
 - SEO and static files are preserved and served correctly
+- **Important for SEO:** keep Vercel Deployment Protection / password protection OFF on the production domain (`www.mazenoadventures.com`). A protected deployment sends `x-robots-tag: noindex` and Google will not index it. Preview deployments are fine. See `SEO-IMPLEMENTATION.md`.
 
 ## Future Maintenance
 

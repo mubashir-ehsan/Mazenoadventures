@@ -7,8 +7,24 @@ import { Button } from "@/components/ui/button";
 import { Mountain, Users, Award, Heart, Leaf, Headphones, Target, Shield, Globe, CheckCircle, Star, Calendar, MapPin, Phone } from "lucide-react";
 import coverImage from "@/assets/mazenoadventures poster.jpeg";
 import aboutMe from "@/assets/About Me.jpg";
+import { useSEO } from "@/hooks/use-seo";
 
 const AboutUs = () => {
+  useSEO({
+    title: "About Mazano Adventures | Mountaineering Experts in Pakistan",
+    description:
+      "Meet Mazano Adventures, a licensed mountaineering service provider in Pakistan specialising in expeditions, adventure treks, winter sports and guided high-altitude climbing.",
+    keywords: [
+      "about mazano adventures",
+      "mountaineering service provider in pakistan",
+      "expeditions in pakistan",
+      "adventures in pakistan",
+      "winter sports pakistan",
+      "licensed trekking company pakistan",
+    ],
+    canonical: "/about-us",
+  });
+
   const stats = [
     { label: "SAFETY RECORD", value: 100, icon: Shield, color: "text-green-600" },
     { label: "EXPERTISE", value: 98, icon: Mountain, color: "text-blue-600" },
